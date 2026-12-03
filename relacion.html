@@ -92,7 +92,7 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
 /* ---------- tarjetas móvil ---------- */
 .sc{background:#fff;border-radius:8px;padding:10px 12px;border:1px solid #e2e8f0;border-left:5px solid var(--c);box-shadow:0 2px 4px -1px rgba(0,0,0,.04)}
 .sc-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:7px;border-bottom:1px dashed #e2e8f0;padding-bottom:6px}
-.sc-h .l{color:#013857}.sc-h .l b{font-weight:900;margin-right:8px;color:var(--c)}.sc-h .r{font-size:15px;font-weight:800;color:#101828}
+.sc-h .l{color:#013857}.sc-h .l b{font-weight:900;font-size:17px;margin-right:9px;color:var(--c);letter-spacing:.2px;vertical-align:-1px}.sc-h .r{font-size:15px;font-weight:800;color:#101828}
 .cf{font-size:11.5px;margin-bottom:4px;color:#334155;display:flex;align-items:flex-start;line-height:1.3}
 .cf strong{color:#64748b;font-size:11px;width:112px;display:inline-block;flex-shrink:0}
 .cf>span{min-width:0;overflow-wrap:anywhere}
@@ -105,6 +105,9 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
 .mp{font-size:14.5px;font-weight:700;margin-top:8px}.ms{font-size:11.5px;color:var(--mut);margin-top:2px}.mq{font-size:12.5px;color:#344054;margin-top:6px}
 .ma{text-align:right;font-size:20px;font-weight:800;margin-top:4px}.ma i{font-style:normal;font-size:14px;font-weight:700;color:var(--mut);margin-left:1px}
 
+.fl2{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.dgrp{display:flex;align-items:center;gap:8px}
+@media (min-width:861px){.filters .ddb{min-width:190px}}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- celular ---------- */
@@ -204,7 +207,7 @@ const usd = n => num(n)+'$';
 function ini(n){ const p=String(n).trim().split(/\s+/); return (((p[0]||'?')[0])+(p[1]?p[1][0]:((p[0]||'?')[1]||''))).toUpperCase(); }
 const corta = f => String(f).split('/').slice(0,2).join('/');
 
-let D=null, fCat='Todas', fRdv='Todos', mesSel=new Date().getMonth(), anoSel=new Date().getFullYear(), ddAbierto=false;
+let D=null, fCat='Todas', fRdv='Todos', fInst='Todos', fTr='Todos', mesSel=new Date().getMonth(), anoSel=new Date().getFullYear(), ddAbierto=false;
 
 /* ---------------- acceso ---------------- */
 function lsLeer(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
@@ -245,6 +248,8 @@ async function cargar(){
     if(!r.ok){ if(r.claveIncorrecta){ sesionVencida(cred); return; } throw new Error(r.error||'No se pudo cargar la relación.'); }
     D=r;
     if(fRdv!=='Todos' && !listaRdv().some(x=>x.n===fRdv)) fRdv='Todos';
+    if(fInst!=='Todos' && !opcionesPersonas('instrumentista').some(o=>o.k===fInst)) fInst='Todos';
+    if(fTr!=='Todos' && !opcionesPersonas('transportista').some(o=>o.k===fTr)) fTr='Todos';
     render();
   }catch(e){
     $('errTxt').textContent = (e && e.message && e.message!=='Failed to fetch') ? e.message : 'Error de conexión. Intente de nuevo.';
@@ -272,15 +277,33 @@ function porRdv(){
   D.cirugias.forEach(c=>add(c.rdv,c.monto,true)); D.alquileres.forEach(a=>add(a.rdv,a.monto,false));
   return Object.keys(m).map(r=>({n:r,c:m[r].n,t:m[r].t})).sort((a,b)=>b.t-a.t);
 }
+const norm=t=>String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+// una celda puede traer varias personas separadas por "/" (ej. "Christian N. / César G.")
+function nombres(str){ const t=String(str||'').trim(); if(!t||t==='—'||/^n\/?a$/i.test(t)) return []; return t.split('/').map(x=>x.trim()).filter(Boolean); }
+const tiene=(str,k)=>nombres(str).some(n=>norm(n)===k);
+function opcionesPersonas(campo){
+  const m=new Map();
+  D.cirugias.forEach(c=>{ const vistos=new Set(); nombres(c[campo]).forEach(n=>{ const k=norm(n); if(vistos.has(k)) return; vistos.add(k); const e=m.get(k)||{k:k,n:n,c:0}; e.c++; m.set(k,e); }); });
+  D.alquileres.forEach(a=>{ nombres(a[campo]).forEach(n=>{ const k=norm(n); if(!m.has(k)) m.set(k,{k:k,n:n,c:0}); }); });
+  return Array.from(m.values()).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,'es'));
+}
+const okFiltros=x=>(fRdv==='Todos'||x.rdv===fRdv)&&(fInst==='Todos'||tiene(x.instrumentista,fInst))&&(fTr==='Todos'||tiene(x.transportista,fTr));
+const hayFiltroPersona=()=>fRdv!=='Todos'||fInst!=='Todos'||fTr!=='Todos';
+function ddHtml(key,selK,selLabel,opts,total,avatar){
+  const abierto=ddAbierto===key;
+  return `<div class="dd"><button type="button" class="ddb" data-act="ddtoggle" data-k="${key}"><span>${selK==='Todos'?'Todos':esc(selLabel)}</span><span>▾</span></button>
+    <div class="pop ${abierto?'':'hidden'}"><button type="button" class="op ${selK==='Todos'?'on':''}" data-act="f" data-k="${key}" data-v="Todos"><span class="ck">${selK==='Todos'?'✓':''}</span><b>Todos</b><em>${total}</em></button>
+    ${opts.map(x=>`<button type="button" class="op ${selK===x.k?'on':''}" data-act="f" data-k="${key}" data-v="${esc(x.k)}"><span class="ck">${selK===x.k?'✓':''}</span>${avatar?`<span class="av">${esc(ini(x.n))}</span>`:''}${esc(x.n)}<em>${x.c}</em></button>`).join('')}</div></div>`;
+}
 function visibles(){
-  const ok=x=>fRdv==='Todos'||x.rdv===fRdv;
+  const ok=okFiltros;
   const cx = ['Todas','IN','OUT','Bs'].includes(fCat) ? D.cirugias.filter(c=>ok(c)&&(fCat==='Todas'||c.cat===fCat)) : [];
-  const imp = (fCat==='Todas'||fCat==='IMPORTACIONES') && fRdv==='Todos' ? D.importaciones : [];
+  const imp = (fCat==='Todas'||fCat==='IMPORTACIONES') && !hayFiltroPersona() ? D.importaciones : [];
   const alq = (fCat==='Todas'||fCat==='ALQ. INST.') ? D.alquileres.filter(ok) : [];
   return {cx,imp,alq};
 }
 function conteos(){
-  const ok=x=>fRdv==='Todos'||x.rdv===fRdv, bc=D.cirugias.filter(ok), ba=D.alquileres.filter(ok), bi=fRdv==='Todos'?D.importaciones.length:0;
+  const ok=okFiltros, bc=D.cirugias.filter(ok), ba=D.alquileres.filter(ok), bi=!hayFiltroPersona()?D.importaciones.length:0;
   return {'Todas':bc.length+ba.length+bi,'IN':bc.filter(c=>c.cat==='IN').length,'OUT':bc.filter(c=>c.cat==='OUT').length,'Bs':bc.filter(c=>c.cat==='Bs').length,'IMPORTACIONES':bi,'ALQ. INST.':ba.length};
 }
 const COLOR={IN:'#0E9F6E',OUT:'#E8590C',Bs:'#5B5BD6'};
@@ -317,11 +340,13 @@ function render(){
 
   // filtros
   const rd=listaRdv();
+  const optsR=rd.map(x=>({k:x.n,n:x.n,c:x.c})), optsI=opcionesPersonas('instrumentista'), optsT=opcionesPersonas('transportista');
+  const lab=(opts,k)=>{ const o=opts.find(x=>x.k===k); return o?o.n:k; };
   $('filters').innerHTML =
     `<div class="fr"><span class="fl">Categoría</span>${CATS.map(c=>`<button type="button" class="pill ${(c==='IMPORTACIONES'||c==='ALQ. INST.')?'sep':''} ${fCat===c?'on':''}" data-act="cat" data-v="${esc(c)}">${c} <em>${cn[c]}</em></button>`).join('')}</div>
-     <div class="fr"><span class="fl">RDV</span><div class="dd"><button type="button" class="ddb" data-act="ddtoggle"><span>${fRdv==='Todos'?'Todos':esc(fRdv)}</span><span>▾</span></button>
-     <div class="pop ${ddAbierto?'':'hidden'}"><button type="button" class="op ${fRdv==='Todos'?'on':''}" data-act="rdv" data-v="Todos"><span class="ck">${fRdv==='Todos'?'✓':''}</span><b>Todos</b><em>${D.cirugias.length}</em></button>
-     ${rd.map(x=>`<button type="button" class="op ${fRdv===x.n?'on':''}" data-act="rdv" data-v="${esc(x.n)}"><span class="ck">${fRdv===x.n?'✓':''}</span><span class="av">${esc(ini(x.n))}</span>${esc(x.n)}<em>${x.c}</em></button>`).join('')}</div></div></div>`;
+     <div class="fr"><span class="fl">RDV</span>${ddHtml('rdv',fRdv,lab(optsR,fRdv),optsR,D.cirugias.length,true)}
+      <div class="only-desk dgrp"><span class="fl2">Instrumentista</span>${ddHtml('inst',fInst,lab(optsI,fInst),optsI,D.cirugias.length,false)}</div>
+      <div class="only-desk dgrp"><span class="fl2">Transportista</span>${ddHtml('tr',fTr,lab(optsT,fTr),optsT,D.cirugias.length,false)}</div></div>`;
 
   // cirugías
   const mostrarCx=['Todas','IN','OUT','Bs'].includes(fCat);
@@ -333,7 +358,7 @@ function render(){
     const filas=v.cx.map(c=>`<tr><td class="d">${esc(corta(c.fecha))}</td><td>${chipCat(c.cat)}${c.autorizacion?`<div class="apr">${esc(c.autorizacion)}</div>`:''}</td>
       <td class="b">${esc(c.paciente)}${c.suspendida?'<span class="susp">SUSP.</span>':''}<div class="s">${esc(c.medico)}</div></td><td>${esc(c.clinica)}</td><td>${esc(c.sistemas)}</td>
       <td>${esc(c.instrumentista||'—')}</td><td>${esc(c.transportista||'—')}</td>${showRdv?`<td>${esc(c.rdv||'—')}</td>`:''}<td class="n">${usd(c.monto)}</td></tr>`).join('');
-    const tags=`<span class="tag">RDV: ${esc(fRdv)}</span><span class="tag">Cat.: ${esc(fCat)}</span>`;
+    const tags=`<span class="tag">RDV: ${esc(fRdv)}</span>${fInst!=='Todos'?`<span class="tag">Instrum.: ${esc(lab(optsI,fInst))}</span>`:''}${fTr!=='Todos'?`<span class="tag">Transp.: ${esc(lab(optsT,fTr))}</span>`:''}<span class="tag">Cat.: ${esc(fCat)}</span>`;
     const tabla = v.cx.length ? `<div class="tw"><table class="fx"><colgroup>${cg}</colgroup><thead><tr><th>Fecha</th><th>Cat. / Aprob.</th><th>Paciente / Doctor</th><th>Clínica</th><th>Tipo de cirugía</th><th>Instrum.</th><th>Transporte</th>${showRdv?'<th>RDV</th>':''}<th class="n">Monto</th></tr></thead><tbody>${filas}</tbody></table></div>`
       : `<div class="vacio">No hay cirugías con monto para ${esc(mesTxt)} con estos filtros.</div>`;
     const cards=v.cx.map(cardCx).join('');
@@ -346,7 +371,7 @@ function render(){
   const quiereImp=(fCat==='Todas'||fCat==='IMPORTACIONES'), quiereAlq=(fCat==='Todas'||fCat==='ALQ. INST.');
   let partes='', cardsM='', total=0, n=0;
   if(quiereImp){
-    if(fRdv!=='Todos'){ if(fCat==='IMPORTACIONES') partes+=`<div class="vacio">Las importaciones no tienen RDV. Elija «Todos» para verlas.</div>`; }
+    if(hayFiltroPersona()){ if(fCat==='IMPORTACIONES') partes+=`<div class="vacio">Las importaciones no tienen RDV, instrumentista ni transportista. Deje esos filtros en «Todos» para verlas.</div>`; }
     else{
       const f=v.imp.map(i=>`<tr><td class="d">${esc(corta(i.fecha))}</td><td><span class="chip c-IMP">${esc(i.categoria||'IMPORTACIÓN')}</span></td><td class="b">${esc(i.proveedor)}</td><td>${esc(i.descripcion)}</td><td class="mono">${esc(i.tracking||'—')}</td><td>${esc(i.agente||'—')}</td><td class="n">${usd(i.monto)}</td></tr>`).join('');
       partes+=`<div class="subh">Importaciones</div>`+(v.imp.length?`<table class="fx nosticky"><colgroup><col style="width:7%"><col style="width:15%"><col style="width:15%"><col style="width:25%"><col style="width:15%"><col style="width:14%"><col style="width:9%"></colgroup><thead><tr><th>Fecha</th><th>Categoría</th><th>Proveedor</th><th>Descripción</th><th>Tracking</th><th>Agente aduanal</th><th class="n">Monto</th></tr></thead><tbody>${f}</tbody></table>`:`<div class="vacio">Sin importaciones este mes.</div>`);
@@ -363,7 +388,7 @@ function render(){
     }
   }
   if(partes){
-    $('boxImp').innerHTML=`<div class="panel box"><div class="bh"><h2>Importaciones y alquileres</h2><span class="cnt">${n}</span><span class="tag ghost">${fRdv==='Todos'?'Las importaciones no dependen del RDV':'Alquileres de '+esc(fRdv)}</span></div>
+    $('boxImp').innerHTML=`<div class="panel box"><div class="bh"><h2>Importaciones y alquileres</h2><span class="cnt">${n}</span><span class="tag ghost">${!hayFiltroPersona()?'Las importaciones no dependen de estos filtros':'Solo alquileres según los filtros'}</span></div>
       <div class="only-desk">${partes}</div><div class="only-mob">${cardsM?`<div class="mlist">${cardsM}</div>`:'<div class="vacio">Sin registros.</div>'}</div>
       <div class="foot"><span>${n} registros</span><span>Total &nbsp;<b>${usd(total)}</b></span></div></div>`;
   } else $('boxImp').innerHTML='';
@@ -419,7 +444,8 @@ document.addEventListener('click',e=>{
   else if(act==='tab'){ $('app').dataset.tab=v; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); $('content').scrollTop=0; }
   else if(!D) return;
   else if(act==='cat'){ fCat=v; render(); }
-  else if(act==='ddtoggle'){ ddAbierto=!ddAbierto; render(); }
+  else if(act==='ddtoggle'){ const k=el.dataset.k; ddAbierto=(ddAbierto===k)?false:k; render(); }
+  else if(act==='f'){ const k=el.dataset.k; if(k==='rdv') fRdv=v; else if(k==='inst') fInst=v; else if(k==='tr') fTr=v; ddAbierto=false; render(); }
   else if(act==='rdv'){ fRdv=(el.dataset.toggle && fRdv===v)?'Todos':v; ddAbierto=false; if(el.closest('#panRdv')) $('app').dataset.tab=(window.innerWidth<=860?'rel':$('app').dataset.tab); render(); }
 });
 $('selMes').addEventListener('change',e=>{ mesSel=parseInt(e.target.value,10); cargar(); });
