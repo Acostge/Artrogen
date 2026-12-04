@@ -47,7 +47,8 @@ button{cursor:pointer;border:0;background:none;color:inherit}
 .pill.sep{border-color:#9FD8E6;color:#0E7490}
 .pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}.pill.on em{background:#ffffff30;color:#fff}
 .dd{position:relative;display:inline-block}
-.ddb{border:1px solid var(--navy);box-shadow:0 0 0 3px #0B2A5B14;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;min-width:260px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;width:100%;text-align:left}
+.ddb{border:1px solid var(--navy);box-shadow:0 0 0 3px #0B2A5B14;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;min-width:260px;display:flex;justify-content:flex-start;align-items:center;gap:8px;background:#fff;width:100%;text-align:left}
+.ddb .dl{font-size:10.5px;color:var(--mut);font-weight:700;flex:none}.ddb .dv{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop{position:absolute;left:0;top:44px;width:290px;max-height:340px;overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(16,24,40,.25);padding:6px;z-index:30;font-weight:600}
 .op{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;font-size:13px;width:100%;text-align:left}
 .op em{font-style:normal;margin-left:auto;font-size:11.5px;color:var(--mut);font-weight:500}
@@ -105,10 +106,49 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
 .mp{font-size:14.5px;font-weight:700;margin-top:8px}.ms{font-size:11.5px;color:var(--mut);margin-top:2px}.mq{font-size:12.5px;color:#344054;margin-top:6px}
 .ma{text-align:right;font-size:20px;font-weight:800;margin-top:4px}.ma i{font-style:normal;font-size:14px;font-weight:700;color:var(--mut);margin-left:1px}
 
-.fl2{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.dgrp{display:flex;align-items:center;gap:8px}
-@media (min-width:861px){.filters .ddb{min-width:190px}}
+.ptabs,.k.abo{display:none}
+.xl{width:100%;border-collapse:collapse;table-layout:fixed}
+.xl th{position:sticky;top:0;z-index:2;background:#E8EDF6;color:#2B3A5E;font-size:10.5px;text-transform:none;letter-spacing:0;text-align:left;padding:6px;border:1px solid #C5CDE0;font-weight:700}
+.xl th.n{text-align:right}
+.xl td{font-size:11px;line-height:1.3;padding:5px 6px;border:1px solid #DDE2EE;vertical-align:middle;overflow-wrap:anywhere}
+.xl .xn{text-align:center;background:#EEF1F8!important;color:#8A94AD;font-size:10px;font-weight:600;padding:5px 2px}
+.xl td.f{font-weight:700;white-space:nowrap;color:var(--ink)}
+.xl td.pac{font-weight:700;font-size:11.5px}.xl .ci{font-size:9px;color:#8A94AD;font-weight:500;margin-top:1px}
+.xl td.c{text-align:center;padding:3px 4px}.xl .chip{font-size:10px;padding:2px 7px;min-width:34px;text-align:center}
+.xl .ap{font-size:8.5px;color:var(--mut);opacity:.75;margin-top:2px;font-weight:400;line-height:1.2}
+.xl td.n{text-align:right;font-weight:800;font-size:11.5px;white-space:nowrap}
+.xl .mono{font-size:10.5px}
+.xl tr.sus td{color:#9AA3B8}.xl tr.sus td.pac{text-decoration:line-through;text-decoration-color:#C5CBDB}.xl tr.sus .susp{text-decoration:none;display:inline-block}.xl tr.sus .ap{color:#B3BACB}
+.xl tfoot td{position:sticky;bottom:0;background:var(--navy);color:#fff;font-weight:800;border-color:var(--navy);padding:8px 6px;font-size:11.5px}
+@media (min-width:861px){
+  .app{min-height:100vh;display:flex;flex-direction:column}.content{flex:1;padding:14px 22px 10px}
+  .kpis{display:flex;gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  .kpis .k{border:0;border-radius:0;border-right:1px solid #E6E9F2;padding:9px 20px;background:transparent;flex:none}
+  .kpis .k:before{display:none}.kpis .k small{font-size:10px}.kpis .k b{font-size:19px;margin:2px 0 0}.kpis .k span{display:none}
+  .kpis .k.abo{display:block}
+  .kpis .k.fin{margin-left:auto;background:var(--navy);color:#fff;border:0;border-right:0}.kpis .k.fin small{color:#ffffffb0}
+  .grid{grid-template-columns:minmax(0,1fr);gap:0}.left{gap:12px}
+  .filters{flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:12px;padding:0;background:none;border:0;z-index:5}
+  .filters .fr{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px 10px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px}
+  .filters .fl{width:auto}
+  .fcat{flex:none}.fper{flex:1 1 380px}
+  .pills{display:flex;border:1px solid #C9D0E0;border-radius:8px;overflow:hidden}
+  .pill{border:0;border-radius:0;border-right:1px solid #E1E5EF;padding:6px 12px;font-size:12.5px}.pill:last-child{border-right:0}
+  .pill.sep{color:#344054;border-color:#E1E5EF}.pill.on{color:#fff}
+  .sels{display:flex;gap:8px}.sels>*{flex:1;min-width:0}.sels .dd{display:block}
+  .filters .ddb{min-width:0;box-shadow:none;border:1px solid #C9D0E0;border-radius:8px;padding:6px 10px;font-size:12.5px}
+  .filters .pop{top:36px;min-width:240px}
+  .box{border-radius:8px;border-color:#BFC7DA}.bh{padding:9px 14px}.bh h2{font-size:13.5px}
+  .tw{max-height:clamp(320px,52vh,520px)}
+  .lq .ln{grid-template-columns:1fr 90px 90px 90px}
+  .side{display:block;max-width:640px}#panRdv{display:none}
+  .app[data-ptab=cx] .side{display:none}.app[data-ptab=liq] .left{display:none}
+  .ptabs{display:flex;gap:2px;padding:0 22px 10px;position:sticky;bottom:0;background:var(--bg);z-index:10}
+  .ptabs button{padding:7px 16px;background:#E8EDF6;border:1px solid #C5CDE0;border-top:0;border-radius:0 0 6px 6px;font-size:12px;font-weight:600;color:#4A5878}
+  .ptabs button.on{background:#fff;color:var(--navy);font-weight:800}
+}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.k.abo{display:none!important}}
 
 /* ---------- celular ---------- */
 @media (max-width:860px){
@@ -127,7 +167,8 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
   .left{gap:0}
   .filters{border:0;border-radius:0;background:var(--bg);padding:10px 14px 4px;gap:8px;position:sticky;top:0;z-index:8}
   .fl{display:none}
-  .fr:first-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fr:first-child::-webkit-scrollbar{display:none}
+  .pills{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+  .sels{display:block;width:100%}.fper{width:100%}
   .pill{font-size:12px;padding:5px 11px}
   .dd{width:100%}.ddb{min-width:0;font-size:12.5px}.pop{width:100%;max-height:50vh}
   .only-desk{display:none!important}.only-mob{display:block}
@@ -149,19 +190,20 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
 @media (min-width:861px){#mkpi{display:none}}
 
 @media print{
-  body{background:#fff;position:static}.top .mes,.top .btn,.tabs,#err,#loading,.filters .dd,.pop{display:none!important}
+  body{background:#fff;position:static}.ptabs,.top .mes,.top .btn,.tabs,#err,#loading,.filters .dd,.pop{display:none!important}
   .top{background:#fff;color:#000;padding:0 0 10px}.logo{display:none}.ttl p{color:#444}
   .content{padding:0}.tw{max-height:none;overflow:visible}th{position:static}.grid{grid-template-columns:1fr}
   .only-mob{display:none!important}.only-desk{display:block!important}
+  .app .left,.app .side{display:flex!important;flex-direction:column}#panRdv{display:none!important}.xl tfoot td{position:static}
   .k,.panel{break-inside:avoid;box-shadow:none}
 }
 </style>
 </head>
 <body>
-<div class="app" id="app" data-tab="rel">
+<div class="app" id="app" data-tab="rel" data-ptab="cx">
   <header class="top">
     <a class="logo" href="./index.html" title="Volver a la portada">GA</a>
-    <div class="ttl"><h1>Relación de pagos · Coordinación Germán Acosta</h1><p>Cirugías realizadas y liquidación mensual</p></div>
+    <div class="ttl"><h1>Relación de pagos · Germán Acosta</h1></div>
     <div class="mes">
       <button type="button" data-act="prev" aria-label="Mes anterior">‹</button>
       <select id="selMes"></select><select id="selAno"></select>
@@ -191,6 +233,7 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
     <button type="button" data-act="tab" data-v="liq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.7 5 1.3 5 4 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></svg>Liquidación</button>
     <a href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Inicio</a>
   </nav>
+  <div class="ptabs"><button type="button" data-act="ptab" data-v="cx" class="on">Cirugías</button><button type="button" data-act="ptab" data-v="liq">Liquidación</button></div>
 </div>
 <div id="loading">Cargando relación…</div>
 
@@ -289,9 +332,9 @@ function opcionesPersonas(campo){
 }
 const okFiltros=x=>(fRdv==='Todos'||x.rdv===fRdv)&&(fInst==='Todos'||tiene(x.instrumentista,fInst))&&(fTr==='Todos'||tiene(x.transportista,fTr));
 const hayFiltroPersona=()=>fRdv!=='Todos'||fInst!=='Todos'||fTr!=='Todos';
-function ddHtml(key,selK,selLabel,opts,total,avatar){
+function ddHtml(key,label,selK,selLabel,opts,total,avatar){
   const abierto=ddAbierto===key;
-  return `<div class="dd"><button type="button" class="ddb" data-act="ddtoggle" data-k="${key}"><span>${selK==='Todos'?'Todos':esc(selLabel)}</span><span>▾</span></button>
+  return `<div class="dd"><button type="button" class="ddb" data-act="ddtoggle" data-k="${key}"><span class="dl">${label}</span><span class="dv">${selK==='Todos'?'Todos':esc(selLabel)}</span><span>▾</span></button>
     <div class="pop ${abierto?'':'hidden'}"><button type="button" class="op ${selK==='Todos'?'on':''}" data-act="f" data-k="${key}" data-v="Todos"><span class="ck">${selK==='Todos'?'✓':''}</span><b>Todos</b><em>${total}</em></button>
     ${opts.map(x=>`<button type="button" class="op ${selK===x.k?'on':''}" data-act="f" data-k="${key}" data-v="${esc(x.k)}"><span class="ck">${selK===x.k?'✓':''}</span>${avatar?`<span class="av">${esc(ini(x.n))}</span>`:''}${esc(x.n)}<em>${x.c}</em></button>`).join('')}</div></div>`;
 }
@@ -319,6 +362,7 @@ function cardCx(c){
     <div class="cf"><strong>🔑 Aprobación:</strong><span>${esc(c.autorizacion||'N/A')}</span></div>
     <div class="cf"><strong>💉 Tipo de Cx:</strong><span class="tg2">${tags||'—'}</span></div></div>`;
 }
+const CGXL=[28,52,190,150,160,190,122,110,140,112,66].map((x,_,a)=>`<col style="width:${(x/1320*100).toFixed(2)}%">`).join('');
 const chipCat = c => `<span class="chip c-${c||'none'}">${c||'—'}</span>`;
 
 /* ---------------- dibujo ---------------- */
@@ -326,11 +370,13 @@ function render(){
   const t=totales(), s=saldo(), v=visibles(), cn=conteos();
   const nIN=D.cirugias.filter(c=>c.cat==='IN').length, nOUT=D.cirugias.filter(c=>c.cat==='OUT').length, nBs=D.cirugias.filter(c=>c.cat==='Bs').length;
   const mesTxt=MESES[mesSel]+' '+anoSel;
+  const aK=abonosTot(), totAbo=aK.IN+aK.OUT+aK.Bs;
 
   $('kpis').innerHTML =
     `<div class="k" style="--c:var(--in)"><small>IN</small><b>${usd(t.IN)}</b><span>${nIN} cirugías + ${D.importaciones.length} importaciones + ${D.alquileres.length} alquileres</span></div>
      <div class="k" style="--c:var(--out)"><small>OUT</small><b>${usd(t.OUT)}</b><span>${nOUT} cirugías</span></div>
      <div class="k" style="--c:var(--bs)"><small>IN Bs</small><b>${usd(t.Bs)}</b><span>${nBs} cirugías</span></div>
+     <div class="k abo" style="--c:#98A2B3"><small>Abonos</small><b>${totAbo?usd(-totAbo):'0$'}</b><span>${D.abonos.length} abonos</span></div>
      <div class="k fin" style="--c:#fff"><small>Saldo final · IN</small><b>${usd(s.IN)}</b><span>Incluye cierre anterior (${usd(D.cierre.IN)})</span></div>`;
 
   const totFil = v.cx.reduce((a,c)=>a+c.monto,0)+v.imp.reduce((a,c)=>a+c.monto,0)+v.alq.reduce((a,c)=>a+c.monto,0);
@@ -343,28 +389,24 @@ function render(){
   const optsR=rd.map(x=>({k:x.n,n:x.n,c:x.c})), optsI=opcionesPersonas('instrumentista'), optsT=opcionesPersonas('transportista');
   const lab=(opts,k)=>{ const o=opts.find(x=>x.k===k); return o?o.n:k; };
   $('filters').innerHTML =
-    `<div class="fr"><span class="fl">Categoría</span>${CATS.map(c=>`<button type="button" class="pill ${(c==='IMPORTACIONES'||c==='ALQ. INST.')?'sep':''} ${fCat===c?'on':''}" data-act="cat" data-v="${esc(c)}">${c} <em>${cn[c]}</em></button>`).join('')}</div>
-     <div class="fr"><span class="fl">RDV</span>${ddHtml('rdv',fRdv,lab(optsR,fRdv),optsR,D.cirugias.length,true)}
-      <div class="only-desk dgrp"><span class="fl2">Instrumentista</span>${ddHtml('inst',fInst,lab(optsI,fInst),optsI,D.cirugias.length,false)}</div>
-      <div class="only-desk dgrp"><span class="fl2">Transportista</span>${ddHtml('tr',fTr,lab(optsT,fTr),optsT,D.cirugias.length,false)}</div></div>`;
+    `<div class="fr fcat"><span class="fl">Categoría</span><div class="pills">${CATS.map(c=>`<button type="button" class="pill ${(c==='IMPORTACIONES'||c==='ALQ. INST.')?'sep':''} ${fCat===c?'on':''}" data-act="cat" data-v="${esc(c)}">${c} <em>${cn[c]}</em></button>`).join('')}</div></div>
+     <div class="fr fper"><span class="fl">Personas</span><div class="sels">${ddHtml('rdv','RDV',fRdv,lab(optsR,fRdv),optsR,D.cirugias.length,true)}
+      <div class="only-desk">${ddHtml('inst','Instrum.',fInst,lab(optsI,fInst),optsI,D.cirugias.length,false)}</div>
+      <div class="only-desk">${ddHtml('tr','Transp.',fTr,lab(optsT,fTr),optsT,D.cirugias.length,false)}</div></div></div>`;
 
   // cirugías
   const mostrarCx=['Todas','IN','OUT','Bs'].includes(fCat);
   if(!mostrarCx){ $('boxCx').innerHTML=''; }
   else{
-    const sumCx=v.cx.reduce((a,c)=>a+c.monto,0), showRdv=fRdv==='Todos';
-    const w=showRdv?[54,104,146,118,190,94,86,98,60]:[56,104,164,130,230,104,94,66], W=w.reduce((a,b)=>a+b,0);
-    const cg=w.map(x=>`<col style="width:${(x/W*100).toFixed(2)}%">`).join('');
-    const filas=v.cx.map(c=>`<tr><td class="d">${esc(corta(c.fecha))}</td><td>${chipCat(c.cat)}${c.autorizacion?`<div class="apr">${esc(c.autorizacion)}</div>`:''}</td>
-      <td class="b">${esc(c.paciente)}${c.suspendida?'<span class="susp">SUSP.</span>':''}<div class="s">${esc(c.medico)}</div></td><td>${esc(c.clinica)}</td><td>${esc(c.sistemas)}</td>
-      <td>${esc(c.instrumentista||'—')}</td><td>${esc(c.transportista||'—')}</td>${showRdv?`<td>${esc(c.rdv||'—')}</td>`:''}<td class="n">${usd(c.monto)}</td></tr>`).join('');
-    const tags=`<span class="tag">RDV: ${esc(fRdv)}</span>${fInst!=='Todos'?`<span class="tag">Instrum.: ${esc(lab(optsI,fInst))}</span>`:''}${fTr!=='Todos'?`<span class="tag">Transp.: ${esc(lab(optsT,fTr))}</span>`:''}<span class="tag">Cat.: ${esc(fCat)}</span>`;
-    const tabla = v.cx.length ? `<div class="tw"><table class="fx"><colgroup>${cg}</colgroup><thead><tr><th>Fecha</th><th>Cat. / Aprob.</th><th>Paciente / Doctor</th><th>Clínica</th><th>Tipo de cirugía</th><th>Instrum.</th><th>Transporte</th>${showRdv?'<th>RDV</th>':''}<th class="n">Monto</th></tr></thead><tbody>${filas}</tbody></table></div>`
+    const sumCx=v.cx.reduce((a,c)=>a+c.monto,0);
+    const filas=v.cx.map((c,i)=>`<tr class="${c.suspendida?'sus':''}"><td class="xn">${i+1}</td><td class="f">${esc(corta(c.fecha))}</td>
+      <td class="pac">${esc(c.paciente)}${c.suspendida?'<span class="susp">SUSP.</span>':''}${c.ci?`<div class="ci">C.I. ${esc(c.ci)}</div>`:''}</td><td>${esc(c.clinica)}</td><td>${esc(c.medico)}</td><td>${esc(c.sistemas)}</td>
+      <td>${esc(c.instrumentista||'—')}</td><td>${esc(c.transportista||'—')}</td><td>${esc(c.rdv||'—')}</td><td class="c">${chipCat(c.cat)}<div class="ap">${esc(c.autorizacion||'N/A')}</div></td><td class="n">${usd(c.monto)}</td></tr>`).join('');
+    const tabla = v.cx.length ? `<div class="tw"><table class="xl"><colgroup>${CGXL}</colgroup><thead><tr><th class="xn"></th><th>Fecha</th><th>Paciente</th><th>Clínica</th><th>Doctor (a)</th><th>Sistemas</th><th>Instrumentista</th><th>Transportista</th><th>RDV</th><th style="text-align:center">Cat. / Aprob.</th><th class="n">Monto</th></tr></thead><tbody>${filas}</tbody><tfoot><tr><td colspan="10">Total filtrado</td><td class="n">${usd(sumCx)}</td></tr></tfoot></table></div>`
       : `<div class="vacio">No hay cirugías con monto para ${esc(mesTxt)} con estos filtros.</div>`;
     const cards=v.cx.map(cardCx).join('');
-    $('boxCx').innerHTML = `<div class="panel box"><div class="bh"><h2>Cirugías</h2><span class="cnt">${v.cx.length}</span>${tags}<span class="ord">Ordenado por fecha ↑</span></div>
-      <div class="only-desk">${tabla}</div><div class="only-mob">${v.cx.length?`<div class="mlist">${cards}</div>`:`<div class="vacio">Sin cirugías para ${esc(mesTxt)} con estos filtros.</div>`}<div class="mfoot">Total filtrado <b>${usd(sumCx)}</b></div></div>
-      <div class="foot"><span>${v.cx.length} cirugías${v.cx.length>8?' · desplace dentro del cuadro para ver todas ↓':''}</span><span>Total filtrado &nbsp;<b>${usd(sumCx)}</b></span></div></div>`;
+    $('boxCx').innerHTML = `<div class="panel box"><div class="bh"><h2>Cirugías</h2><span class="cnt">${v.cx.length}</span><span class="ord">Ordenado por fecha ↑</span></div>
+      <div class="only-desk">${tabla}</div><div class="only-mob">${v.cx.length?`<div class="mlist">${cards}</div>`:`<div class="vacio">Sin cirugías para ${esc(mesTxt)} con estos filtros.</div>`}<div class="mfoot">Total filtrado <b>${usd(sumCx)}</b></div></div></div>`;
   }
 
   // importaciones y alquileres (recuadro aparte)
@@ -387,10 +429,16 @@ function render(){
       total+=v.alq.reduce((a,c)=>a+c.monto,0); n+=v.alq.length;
     }
   }
+  const tImpAlq=v.imp.reduce((a,c)=>a+c.monto,0)+v.alq.reduce((a,c)=>a+c.monto,0);
+  const filasIA=v.imp.map((i,k)=>`<tr><td class="xn">${k+1}</td><td class="f">${esc(corta(i.fecha))}</td><td class="pac">${esc(i.proveedor)}<div class="ci">Importación${i.categoria?' · '+esc(i.categoria):''}</div></td><td>—</td><td>—</td><td>${esc(i.descripcion)}</td><td class="mono">${esc(i.tracking||'—')}</td><td>${esc(i.agente||'—')}</td><td>—</td><td class="c">${chipCat('IN')}</td><td class="n">${usd(i.monto)}</td></tr>`).join('')
+    +v.alq.map((a,k)=>`<tr><td class="xn">${v.imp.length+k+1}</td><td class="f">${esc(corta(a.fecha))}</td><td class="pac">${esc(a.paciente)}<div class="ci">Alquiler de instrumental</div></td><td>${esc(a.clinica)}</td><td>${esc(a.medico)}</td><td>${esc(a.sistema)}</td><td>${esc(a.instrumentista||'—')}</td><td>${esc(a.transportista||'—')}</td><td>${esc(a.rdv||'—')}</td><td class="c">${chipCat('IN')}</td><td class="n">${usd(a.monto)}</td></tr>`).join('');
+  let deskIA='';
+  if(hayFiltroPersona() && fCat==='IMPORTACIONES') deskIA=`<div class="vacio">Las importaciones no tienen RDV, instrumentista ni transportista. Deje esos filtros en «Todos» para verlas.</div>`;
+  else if(filasIA) deskIA=`<table class="xl"><colgroup>${CGXL}</colgroup><thead><tr><th class="xn"></th><th>Fecha</th><th>Proveedor / Paciente</th><th>Clínica</th><th>Doctor (a)</th><th>Descripción / Sistema</th><th>Tracking / Instrum.</th><th>Agente / Transp.</th><th>RDV</th><th style="text-align:center">Cat.</th><th class="n">Monto</th></tr></thead><tbody>${filasIA}</tbody><tfoot><tr><td colspan="10">Total importaciones y alquileres</td><td class="n">${usd(tImpAlq)}</td></tr></tfoot></table>`;
+  else deskIA=`<div class="vacio">Sin importaciones ni alquileres este mes.</div>`;
   if(partes){
-    $('boxImp').innerHTML=`<div class="panel box"><div class="bh"><h2>Importaciones y alquileres</h2><span class="cnt">${n}</span><span class="tag ghost">${!hayFiltroPersona()?'Las importaciones no dependen de estos filtros':'Solo alquileres según los filtros'}</span></div>
-      <div class="only-desk">${partes}</div><div class="only-mob">${cardsM?`<div class="mlist">${cardsM}</div>`:'<div class="vacio">Sin registros.</div>'}</div>
-      <div class="foot"><span>${n} registros</span><span>Total &nbsp;<b>${usd(total)}</b></span></div></div>`;
+    $('boxImp').innerHTML=`<div class="panel box"><div class="bh"><h2>Importaciones y alquileres</h2><span class="cnt">${n}</span><span class="ord">Se suman a IN</span></div>
+      <div class="only-desk">${deskIA}</div><div class="only-mob">${cardsM?`<div class="mlist">${cardsM}</div>`:'<div class="vacio">Sin registros.</div>'}</div></div>`;
   } else $('boxImp').innerHTML='';
 
   // liquidación
@@ -442,6 +490,7 @@ document.addEventListener('click',e=>{
   else if(act==='csv') exportarCsv();
   else if(act==='pdf') window.print();
   else if(act==='tab'){ $('app').dataset.tab=v; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); $('content').scrollTop=0; }
+  else if(act==='ptab'){ $('app').dataset.ptab=v; document.querySelectorAll('.ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); window.scrollTo(0,0); }
   else if(!D) return;
   else if(act==='cat'){ fCat=v; render(); }
   else if(act==='ddtoggle'){ const k=el.dataset.k; ddAbierto=(ddAbierto===k)?false:k; render(); }
