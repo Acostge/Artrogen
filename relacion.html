@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B2A5B">
 <title>PIEMCA - Relación de pagos</title>
-<link rel="manifest" href="./manifest.json?v=1.16">
+<link rel="manifest" href="./manifest.json?v=1.12">
 <link rel="icon" type="image/png" sizes="192x192" href="A.png">
 <link rel="icon" type="image/png" sizes="512x512" href="A.png">
 <link rel="apple-touch-icon" sizes="180x180" href="A.png">
@@ -46,6 +46,7 @@ button{cursor:pointer;border:0;background:none;color:inherit}
 .pill em{font-style:normal;font-size:11.5px;background:#F2F4F7;border-radius:99px;padding:1px 7px;color:var(--mut)}
 .pill.sep{border-color:#9FD8E6;color:#0E7490}
 .pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}.pill.on em{background:#ffffff30;color:#fff}
+.pill em.e-IN,.pill.on em.e-IN{background:var(--inb);color:#067647}.pill em.e-OUT,.pill.on em.e-OUT{background:var(--outb);color:#B93815}.pill em.e-Bs,.pill.on em.e-Bs{background:var(--bsb);color:#3E3EA8}
 .dd{position:relative;display:inline-block}
 .ddb{border:1px solid var(--navy);box-shadow:0 0 0 3px #0B2A5B14;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;min-width:260px;display:flex;justify-content:flex-start;align-items:center;gap:8px;background:#fff;width:100%;text-align:left}
 .ddb .dl{font-size:10.5px;color:var(--mut);font-weight:700;flex:none}.ddb .dv{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -386,7 +387,7 @@ function render(){
   const optsR=rd.map(x=>({k:x.n,n:x.n,c:x.c})), optsI=opcionesPersonas('instrumentista'), optsT=opcionesPersonas('transportista');
   const lab=(opts,k)=>{ const o=opts.find(x=>x.k===k); return o?o.n:k; };
   $('filters').innerHTML =
-    `<div class="fr fcat"><span class="fl">Categoría</span><div class="pills">${CATS.map(c=>`<button type="button" class="pill ${(c==='IMPORTACIONES'||c==='ALQ. INST.')?'sep':''} ${fCat===c?'on':''}" data-act="cat" data-v="${esc(c)}">${c} <em>${cn[c]}</em></button>`).join('')}</div></div>
+    `<div class="fr fcat"><span class="fl">Categoría</span><div class="pills">${CATS.map(c=>`<button type="button" class="pill ${(c==='IMPORTACIONES'||c==='ALQ. INST.')?'sep':''} ${fCat===c?'on':''}" data-act="cat" data-v="${esc(c)}">${c} <em class="e-${({'IN':'IN','OUT':'OUT','Bs':'Bs','IMPORTACIONES':'IN','ALQ. INST.':'IN'})[c]||'x'}">${cn[c]}</em></button>`).join('')}</div></div>
      <div class="fr fper"><span class="fl">Personas</span><div class="sels">${ddHtml('rdv','RDV',fRdv,lab(optsR,fRdv),optsR,D.cirugias.length,true)}
       <div class="only-desk">${ddHtml('inst','Instrum.',fInst,lab(optsI,fInst),optsI,D.cirugias.length,false)}</div>
       <div class="only-desk">${ddHtml('tr','Transp.',fTr,lab(optsT,fTr),optsT,D.cirugias.length,false)}</div></div></div>`;
