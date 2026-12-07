@@ -205,6 +205,13 @@
             gap: 6px;
         }
 
+        .badge-anio {
+            margin-left: auto; flex-shrink: 0;
+            background: #9fd6ee; color: #083264;
+            padding: 3px 12px; border-radius: 10px;
+            font-size: 0.85rem; font-weight: 800; letter-spacing: 0.5px;
+        }
+
         .ranking-table {
             width: 100%;
             border-collapse: collapse;
@@ -366,7 +373,7 @@
         <!-- SECCIÓN VISTA INICIAL: TABLA DE BIENVENIDA -->
         <div id="home-content" class="scrollable-content">
             <div class="ranking-card">
-                <h3>🏆 TOP 10 - RANKING POR ESPECIALISTA</h3>
+                <h3>🏆 TOP 10 - RANKING POR ESPECIALISTA <span id="anio-top" class="badge-anio"></span></h3>
                 <table class="ranking-table">
                     <thead>
                         <tr>
@@ -458,7 +465,7 @@
         (function () {
             let lastCheck = null;
             try { lastCheck = localStorage.getItem('last_webapp_version_ficha'); } catch (e) {}
-            const currentVersion = "2026.11.18.3";
+            const currentVersion = "2026.12.06.1";
             try { localStorage.setItem('last_webapp_version_ficha', currentVersion); } catch (e) {}
             if (lastCheck && lastCheck !== currentVersion) {
                 if ('caches' in window) { caches.keys().then(function (n) { n.forEach(function (k) { caches.delete(k); }); }); }
@@ -587,6 +594,7 @@
 
         function calcularYMostrarTop10(anio) {
             tableBodyRanking.innerHTML = '';
+            document.getElementById('anio-top').textContent = anio;
             let rankingDoctores = [];
 
             Object.keys(bdData).forEach(doc => {
