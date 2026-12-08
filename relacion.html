@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;-webkit-tap-highlight-color:transparent}
 :root{--bg:#EEF1F7;--card:#fff;--ink:#101828;--mut:#667085;--line:#E4E7EC;--navy:#0B2A5B;--navy2:#143B80;
---in:#0E9F6E;--inb:#E3F6EE;--out:#E8590C;--outb:#FDEBDD;--bs:#5B5BD6;--bsb:#E9E9FB;--iib:#DDF3F8}
+--in:#0E9F6E;--inb:#E3F6EE;--out:#E8590C;--outb:#FDEBDD;--bs:#5B5BD6;--bsb:#E9E9FB;--imp:#0E7490;--iib:#DDF3F8}
 body{background:var(--bg);color:var(--ink)}
 button{cursor:pointer;border:0;background:none;color:inherit}
 .hidden{display:none!important}
@@ -34,7 +34,7 @@ button{cursor:pointer;border:0;background:none;color:inherit}
 
 /* ---------- cuerpo escritorio ---------- */
 .content{padding:20px 26px 26px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 .k{background:var(--card);border-radius:14px;padding:15px 18px;border:1px solid var(--line);position:relative;overflow:hidden}
 .k:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .k small{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
@@ -127,7 +127,7 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
 @media (min-width:861px){
   .app{min-height:100vh;display:flex;flex-direction:column}.content{flex:1;padding:14px 22px 12px;display:flex;flex-direction:column}
   .kpis{display:flex;gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;order:5;margin-top:auto;position:sticky;bottom:12px;z-index:8;box-shadow:0 6px 18px rgba(16,24,40,.12)}
-  .kpis .k{border:0;border-radius:0;border-right:1px solid #E6E9F2;padding:9px 20px;background:transparent;flex:none}
+  .kpis .k{border:0;border-radius:0;border-right:1px solid #E6E9F2;padding:9px 18px;background:transparent;flex:none}
   .kpis .k:before{display:none}.kpis .k small{font-size:10px}.kpis .k b{font-size:19px;margin:2px 0 0}.kpis .k span{display:none}
   .kpis .k.fin{margin-left:auto;background:var(--navy);color:#fff;border:0;border-right:0}.kpis .k.fin small{color:#ffffffb0}
   .kpis .liqbtn{display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:var(--navy2);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:0 26px;border-left:1px solid #ffffff30}.kpis .liqbtn:hover{background:#1D4C9E}
@@ -310,14 +310,14 @@ async function cargar(){
 
 /* ---------------- cálculos ---------------- */
 function totales(){
-  const t={IN:0,OUT:0,Bs:0,sin:0,nSin:0};
+  const t={IN:0,OUT:0,Bs:0,IMP:0,ALQ:0,sin:0,nSin:0};
   D.cirugias.forEach(c=>{ if(c.cat) t[c.cat]+=c.monto; else { t.sin+=c.monto; t.nSin++; } });
-  D.importaciones.forEach(i=>t.IN+=i.monto);
-  D.alquileres.forEach(a=>t.IN+=a.monto);
+  D.importaciones.forEach(i=>t.IMP+=i.monto);
+  D.alquileres.forEach(a=>t.ALQ+=a.monto);
   return t;
 }
 function abonosTot(){ const a={IN:0,OUT:0,Bs:0}; D.abonos.forEach(x=>{ if(x.cat) a[x.cat]+=x.monto; }); return a; }
-function saldo(){ const t=totales(), a=abonosTot(), c=D.cierre; return {IN:c.IN+t.IN-a.IN, OUT:c.OUT+t.OUT-a.OUT, Bs:c.Bs+t.Bs-a.Bs}; }
+function saldo(){ const t=totales(), a=abonosTot(), c=D.cierre; return {IN:c.IN+t.IN+t.IMP+t.ALQ-a.IN, OUT:c.OUT+t.OUT-a.OUT, Bs:c.Bs+t.Bs-a.Bs}; }
 function listaRdv(){
   const m={}; D.cirugias.forEach(c=>{ if(c.rdv) m[c.rdv]=(m[c.rdv]||0)+1; });
   D.alquileres.forEach(a=>{ if(a.rdv && !(a.rdv in m)) m[a.rdv]=0; });
@@ -377,19 +377,22 @@ const chipCat = c => `<span class="chip c-${c||'none'}">${c||'—'}</span>`;
 function render(){
   const t=totales(), s=saldo(), v=visibles(), cn=conteos();
   const nIN=D.cirugias.filter(c=>c.cat==='IN').length, nOUT=D.cirugias.filter(c=>c.cat==='OUT').length, nBs=D.cirugias.filter(c=>c.cat==='Bs').length;
+  const totalCinco = t.IN + t.OUT + t.Bs + t.IMP + t.ALQ;
   const mesTxt=MESES[mesSel]+' '+anoSel;
 
   $('kpis').innerHTML =
-    `<div class="k" style="--c:var(--in)"><small>IN</small><b>${usd(t.IN)}</b><span>${nIN} cirugías + ${D.importaciones.length} importaciones + ${D.alquileres.length} alquileres</span></div>
+    `<div class="k" style="--c:var(--in)"><small>IN</small><b>${usd(t.IN)}</b><span>${nIN} cirugías</span></div>
      <div class="k" style="--c:var(--out)"><small>OUT</small><b>${usd(t.OUT)}</b><span>${nOUT} cirugías</span></div>
      <div class="k" style="--c:var(--bs)"><small>IN Bs</small><b>${usd(t.Bs)}</b><span>${nBs} cirugías</span></div>
-     <div class="k fin" style="--c:#fff"><small>Saldo final · IN</small><b>${usd(s.IN)}</b><span>Incluye cierre anterior (${usd(D.cierre.IN)})</span></div>
+     <div class="k" style="--c:var(--imp)"><small>Importaciones</small><b>${usd(t.IMP)}</b><span>${D.importaciones.length} importaciones</span></div>
+     <div class="k" style="--c:var(--navy2)"><small>Alquileres</small><b>${usd(t.ALQ)}</b><span>${D.alquileres.length} alquileres</span></div>
+     <div class="k fin" style="--c:#fff"><small>Saldo final</small><b>${usd(totalCinco)}</b><span>Suma de las 5 categorías</span></div>
      <button type="button" class="k liqbtn" data-act="liq">Liquidación</button>`;
 
   const totFil = v.cx.reduce((a,c)=>a+c.monto,0)+v.imp.reduce((a,c)=>a+c.monto,0)+v.alq.reduce((a,c)=>a+c.monto,0);
   $('mkpi').innerHTML =
     `<div class="k" style="--c:var(--in)"><small>Total filtrado</small><b>${usd(totFil)}</b><span>${v.cx.length+v.imp.length+v.alq.length} registros</span></div>
-     <div class="k fin" style="--c:#fff"><small>Saldo final IN</small><b>${usd(s.IN)}</b><span>${s.IN>0?'pendiente':(s.IN<0?'saldo a favor':'al día')}</span></div>`;
+     <div class="k fin" style="--c:#fff"><small>Saldo final</small><b>${usd(totalCinco)}</b><span>5 categorías del mes</span></div>`;
 
   // filtros
   const rd=listaRdv();
@@ -454,7 +457,7 @@ function render(){
   $('panLiq').innerHTML = `<button type="button" class="lqx" data-act="liqclose" aria-label="Cerrar">✕</button><h3>Liquidación · ${esc(mesTxt)}</h3>
     <div class="ln hd"><span></span><span>IN</span><span>OUT</span><span>IN Bs</span></div>
     <div class="ln"><span>Cierre mes anterior</span><span>${num(D.cierre.IN)}</span><span>${num(D.cierre.OUT)}</span><span>${num(D.cierre.Bs)}</span></div>
-    <div class="ln"><span>Subtotal del mes</span><span>${num(t.IN)}</span><span>${num(t.OUT)}</span><span>${num(t.Bs)}</span></div>
+    <div class="ln"><span>Subtotal del mes</span><span>${num(t.IN+t.IMP+t.ALQ)}</span><span>${num(t.OUT)}</span><span>${num(t.Bs)}</span></div>
     ${D.abonos.map(x=>`<div class="ln ab"><span>Abono · ${esc(corta(x.fecha))}</span><span>${x.cat==='IN'?'−'+num(x.monto):'—'}</span><span>${x.cat==='OUT'?'−'+num(x.monto):'—'}</span><span>${x.cat==='Bs'?'−'+num(x.monto):'—'}</span></div>`).join('')}
     ${hayAbo?'':'<div class="ln" style="color:var(--mut)"><span>Sin abonos este mes</span><span></span><span></span><span></span></div>'}
     <div class="ln tt"><span>SALDO FINAL</span>${celda(s.IN)}${celda(s.OUT)}${celda(s.Bs)}</div>
