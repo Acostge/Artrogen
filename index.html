@@ -91,7 +91,7 @@
     (function() {
         let lastCheck = null;
         try { lastCheck = localStorage.getItem('last_webapp_version'); } catch (e) {}
-        let currentVersion = "2026.12.09.3";
+        let currentVersion = "2026.11.18.1";
 
         if (lastCheck && lastCheck !== currentVersion) {
             try { localStorage.setItem('last_webapp_version', currentVersion); } catch (e) {}
