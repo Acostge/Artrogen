@@ -1,3 +1,4 @@
+<!-- INICIO DE artrogen.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
     <title>ARTROGEN - Calendario Quirúrgico</title>
-<link rel="manifest" href="./manifest.json?v=1.17">
+<link rel="manifest" href="./manifest.json?v=1.12">
 
 <link rel="icon" type="image/png" sizes="192x192" href="A.png">
 <link rel="icon" type="image/png" sizes="512x512" href="A.png">
@@ -70,7 +71,6 @@
         }
         .select-box { flex: 1; padding: 6px; border-radius: 8px; border: 2px solid #cbd5e1; font-weight: bold; color: #334155; outline: none; cursor: pointer; font-size: 13px; }
         .select-box:focus { border-color: #4c2174; }
-        /* Botón para volver a la portada de carteleras */
         .btn-inicio { display:inline-flex; align-items:center; gap:6px; flex-shrink:0; padding:0 12px; border:1.5px solid #83CCEB; border-radius:8px; background:#ffffff; color:#013857; font-size:12px; font-weight:bold; text-decoration:none; }
         .btn-inicio:active { background:#E5F4FB; transform:scale(0.97); }
         
@@ -117,7 +117,6 @@
         .status-green .day-number { color: #ffffff; }
         .status-red { background-color: #c62828 !important; border-color: #b71c1c; }
         .status-red .day-number { color: #ffffff; }
-        /* Día con registros pero ninguna cirugía ejecutada (todas suspendidas o devueltas) */
         .status-void { background-color: #f1f5f9 !important; border-color: #cbd5e1; }
         .status-void .info-badge { background-color: #e2e8f0; color: #64748b; }
         
@@ -147,13 +146,11 @@
             background-color: #f3e8ff;
             transform: scale(0.97);
         }
-        /* Tres botones: Registro (izquierda) · Actualizar (centro) · Aprobación (derecha) */
         .sync-button-container { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 0 12px; }
         .sync-button-container #registroBtn { justify-self: start; }
         .sync-button-container #aprobacionBtn { justify-self: end; }
         .sync-button-container .btn-sync { white-space: nowrap; }
 
-        /* ===== REGISTRO DE CIRUGÍAS (ventanas emergentes) ===== */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -224,18 +221,14 @@
         .btn-aceptar:disabled, .btn-cancelar:disabled { opacity: 0.6; cursor: default; }
         .modal-msg { font-size: 11.5px; font-weight: bold; margin-top: 6px; min-height: 14px; color: #c62828; }
 
-        /* Corrección de scroll: el panel de cirugías ahora llega hasta la última tarjeta completa */
         .interactive-panel { min-height: 0; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
         .tag-group { margin-bottom: 2px; }
 
-        /* Hora compacta: 3 listas pequeñas en lugar del reloj grande del sistema */
         .hora-row { display: flex; gap: 6px; }
         .hora-row select { flex: 1; min-width: 0; padding: 8px 6px; }
 
-        /* Registro y Aprobación comparten exactamente el mismo tamaño de ventana */
         .modal-box.modal-fijo { height: min(94dvh, 700px); }
 
-        /* ===== Ventana de Aprobación ===== */
         .apr-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
         .apr-lista { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 6px; }
         .apr-vacio { text-align: center; font-size: 12px; color: #64748b; padding: 26px 8px; }
@@ -252,10 +245,8 @@
         .apr-input:focus { border-color: #83CCEB; }
         .apr-lista .card-field { align-items: center; }
 
-        /* Nombre del paciente resaltado en las tarjetas */
         .pac-nombre { font-weight: 700; color: #0f172a; }
 
-        /* Casillas de la ventana de contraseña */
         .chk-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 11.5px; color: #475569; line-height: 1.3; cursor: pointer; }
         .chk-row input { width: auto; margin-top: 2px; flex-shrink: 0; accent-color: #013857; }
         .link-olvidar { background: none; border: none; color: #64748b; font-size: 11px; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 10px; }
@@ -343,9 +334,8 @@
             color: #475569 !important;
         }
 
-/* PEGAR AQUÍ EL ESTILO DEL BOTÓN PDF */
         .btn-pdf-header {
-            background-color: #15803d; /* Verde = pendiente/planificado, aun sin certificado subido */
+            background-color: #15803d;
             color: #ffffff;
             border: none;
             padding: 3px 10px;
@@ -366,7 +356,69 @@
             background-color: #b91c1c;
         }
 
+        .btn-ojo-resumen {
+            background-color: #ffffff;
+            color: #013857;
+            border: 1.5px solid #013857;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .btn-ojo-resumen:active {
+            transform: scale(0.96);
+            background-color: #e5f4fb;
+        }
+        .btn-ojo-resumen.sin-cert {
+            opacity: 0.45;
+        }
 
+        .res-meta {
+            font-size: 11px;
+            color: #475569;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .res-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+        .res-table th {
+            background: #013857;
+            color: #ffffff;
+            padding: 6px 5px;
+            text-align: left;
+            font-size: 10px;
+        }
+        .res-table td {
+            padding: 6px 5px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+            vertical-align: top;
+        }
+        .res-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .res-revisar {
+            color: #b91c1c;
+            font-weight: 700;
+        }
+        .res-totales {
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #013857;
+        }
     </style>
 </head>
 <body>
@@ -417,7 +469,6 @@
         </div>
     </div>
 
-    <!-- ===== Ventana 1: contraseña (se pide cada vez que se pulsa Registro) ===== -->
     <div class="modal-overlay" id="passModal">
         <div class="modal-box">
             <div class="modal-title"><i class="fa-solid fa-lock"></i> Acceso restringido</div>
@@ -438,7 +489,6 @@
         </div>
     </div>
 
-    <!-- ===== Ventana 2: formulario de registro ===== -->
     <div class="modal-overlay" id="regModal">
         <div class="modal-box modal-fijo">
             <div class="modal-title"><i class="fa-solid fa-pen-to-square"></i> Registrar cirugía</div>
@@ -487,7 +537,6 @@
         </div>
     </div>
 
-    <!-- ===== Ventana 3: Aprobación (casos sin aprobación de la fecha elegida) ===== -->
     <div class="modal-overlay" id="aprModal">
         <div class="modal-box modal-fijo">
             <div class="modal-title"><i class="fa-solid fa-clipboard-check"></i> Aprobación</div>
@@ -507,12 +556,30 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="resumenModal">
+        <div class="modal-box modal-fijo">
+            <div class="modal-title"><i class="fa-solid fa-eye"></i> Resumen de implantes</div>
+            <div class="modal-body apr-body">
+                <div class="res-meta" id="resMeta"></div>
+                <div class="apr-lista" id="resContenido"></div>
+                <div class="res-totales" id="resTotales"></div>
+                <div class="modal-msg" id="resMsg"></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancelar" onclick="cerrarResumenModal()">Cerrar</button>
+                <button type="button" class="btn-aceptar" id="btnPdfResumen" onclick="exportarResumenPdf()" disabled>
+                    <i class="fa-solid fa-file-pdf"></i> Generar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx7c14H0353JWlWcYh0_soIDWtXhmMDXF5GEuEon54X0OghM6ATtdbgWzdra4SIBg-L6w/exec";
 
         const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
         let databaseGlobal = {}; 
-        let cirugiasActuales = []; // NUEVO: guarda las cirugías del día visible, para no meter JSON en el onclick
+        let cirugiasActuales = [];
 
         window.onload = function() {
             const mSelect = document.getElementById('monthSelect');
@@ -595,7 +662,6 @@
                 let badgeHtml = '';
 
                 if(tieneCirugia && tieneCirugia.length > 0) {
-                    // Solo cuentan las cirugías realmente ejecutadas: las SUSPENDIDA y DEVUELTO se quedan en el registro pero no suman
                     let count = tieneCirugia.filter(esCirugiaEjecutada).length;
                     badgeHtml = `<span class="info-badge">${count} Cx</span>`;
                     let targetDate = new Date(anoSelected, mesSelected, day);
@@ -621,7 +687,6 @@
             }
         }
 
-        // Una cirugía cuenta como ejecutada si su hora no es SUSPENDIDA ni DEVUELTO
         function esCirugiaEjecutada(c) {
             const h = String((c && c.hora) || '').trim().toUpperCase();
             return h !== 'SUSPENDIDA' && h !== 'DEVUELTO';
@@ -630,7 +695,7 @@
         function showDay(claveFecha) {
             const dataList = databaseGlobal[claveFecha];
             if(!dataList || dataList.length === 0) return;
-            cirugiasActuales = dataList; // NUEVO
+            cirugiasActuales = dataList;
 
             const partes = claveFecha.split('-');
             const fechaFormateada = `${partes[2]}/${partes[1]}/${partes[0]}`;
@@ -662,36 +727,37 @@
                     bordeIzquierdoColor = '#71717a';
                 }
 
-                // Paciente (nombre en negrita) + Cédula de Identidad integrada
                 let pacienteTexto = `<b class="pac-nombre">${esc(c.paciente || 'Por asignar')}</b>`;
                 if (c.ci && c.ci.trim() !== "") {
                     pacienteTexto += `, C.I. ${esc(c.ci.trim())}`;
                 }
 
-                // Separación por Slash " / " para el Equipo
                 let equipoTexto = c.equipo.length > 0 ? c.equipo.join(' / ') : 'Por asignar';
 
-listContainer.innerHTML += `
-    <div class="${tarjetaClase}" style="border-left-color: ${bordeIzquierdoColor}">
-        <div class="card-time-row">
-            <span style="color:#013857;" class="${horaEstiloClase}">
-                <i class="fa-regular fa-clock"></i> ${c.hora}
-            </span>
-            <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:6px; font-size:10.5px; font-weight:bold;">${c.est}</span>
-                <button class="btn-pdf-header ${c.linkCertificado ? 'cert-listo' : ''}" onclick='verOSubirCertificado(${index}, "${fechaFormateada}")'>
-                    <i class="fa-solid fa-file-pdf"></i> Certificado
-                </button>
-            </div>
-        </div>
-        <div class="card-field"><strong>🏥 Clínica:</strong> ${c.clinica}</div>
-        <div class="card-field"><strong>👨🏻‍⚕️ Doctor (a):</strong> ${c.medico}</div>
-        <div class="card-field"><strong>👤 Paciente:</strong> ${pacienteTexto}</div>
-        <div class="card-field"><strong>🚑 Inst. / Transp:</strong> ${equipoTexto}</div>
-        <div class="card-field"><strong>📱 RDV:</strong> ${c.rdv || 'No asignado'}</div>
-        <div class="card-field"><strong>🔑 Aprobación:</strong> ${c.autorizacion || 'N/A'}</div>
-        ${sistemasHtml ? `<div class="tag-group">${sistemasHtml}</div>` : ''}
-    </div>`;
+                listContainer.innerHTML += `
+                    <div class="${tarjetaClase}" style="border-left-color: ${bordeIzquierdoColor}">
+                        <div class="card-time-row">
+                            <span style="color:#013857;" class="${horaEstiloClase}">
+                                <i class="fa-regular fa-clock"></i> ${c.hora}
+                            </span>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:6px; font-size:10.5px; font-weight:bold;">${c.est}</span>
+                                <button class="btn-pdf-header ${c.linkCertificado ? 'cert-listo' : ''}" onclick='verOSubirCertificado(${index}, "${fechaFormateada}")'>
+                                    <i class="fa-solid fa-file-pdf"></i> Certificado
+                                </button>
+                                <button type="button" class="btn-ojo-resumen ${c.linkCertificado ? '' : 'sin-cert'}" title="Ver resumen de implantes" onclick='abrirResumenImplantes(${index}, "${fechaFormateada}")'>
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-field"><strong>🏥 Clínica:</strong> ${c.clinica}</div>
+                        <div class="card-field"><strong>👨🏻‍⚕️ Doctor (a):</strong> ${c.medico}</div>
+                        <div class="card-field"><strong>👤 Paciente:</strong> ${pacienteTexto}</div>
+                        <div class="card-field"><strong>🚑 Inst. / Transp:</strong> ${equipoTexto}</div>
+                        <div class="card-field"><strong>📱 RDV:</strong> ${c.rdv || 'No asignado'}</div>
+                        <div class="card-field"><strong>🔑 Aprobación:</strong> ${c.autorizacion || 'N/A'}</div>
+                        ${sistemasHtml ? `<div class="tag-group">${sistemasHtml}</div>` : ''}
+                    </div>`;
             });
 
             document.getElementById('legendSection').style.display = 'none';
@@ -701,21 +767,18 @@ listContainer.innerHTML += `
             document.getElementById('fixedDetailsHeader').style.display = 'flex';
         }
 
-        // ===================== ACCESO (clave, equipo recordado y huella/rostro) =====================
-        // "credencial" es lo que se envía al servidor en cada petición: {clave} o {token}. Solo vive en memoria con la ventana abierta.
         let credencial = {};
 
-        const LS_SESIONES = 'cartelera_sesiones_v1';   // { registro:{token,exp}, aprobacion:{token,exp} } -> equipo recordado
-        const LS_BIO = 'cartelera_bio_v1';             // id de la huella/rostro registrada en ESTE equipo
-        const LS_PREF = 'cartelera_pref_v1';           // última elección de las casillas
-        const LS_BIOOK = 'cartelera_biook_v1';         // hasta cuándo NO hace falta volver a pedir la huella/rostro
-        const DIAS_REFRESCO_BIO = 7;                   // cada cuántos días se "refresca" el ingreso con huella/rostro
+        const LS_SESIONES = 'cartelera_sesiones_v1';
+        const LS_BIO = 'cartelera_bio_v1';
+        const LS_PREF = 'cartelera_pref_v1';
+        const LS_BIOOK = 'cartelera_biook_v1';
+        const DIAS_REFRESCO_BIO = 7;
 
         function lsLeer(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
         function lsGuardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
         function lsBorrar(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-        // Sesión recordada vigente para este botón (la clave de Registro también sirve para Aprobación)
         function sesionLocal(modo) {
             const s = lsLeer(LS_SESIONES) || {};
             const ahora = Date.now();
@@ -738,7 +801,6 @@ listContainer.innerHTML += `
             lsGuardar(LS_SESIONES, s);
         }
 
-        // ---- Huella / rostro del celular (WebAuthn). Solo desbloquea el acceso guardado en ESTE equipo. ----
         function bufATexto(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
         function textoABytes(txt) { return Uint8Array.from(atob(txt), c => c.charCodeAt(0)); }
 
@@ -779,9 +841,7 @@ listContainer.innerHTML += `
             } catch (e) { return false; }
         }
 
-        // ---- Comunicación con el servidor ----
         async function enviarAlServidor(payload) {
-            // text/plain evita el "preflight" CORS con Apps Script
             const resp = await fetch(WEB_APP_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -790,7 +850,6 @@ listContainer.innerHTML += `
             return await resp.json();
         }
 
-        // Texto del error cuando el servidor rechaza una petición
         function textoErrorServidor(r, porDefecto) {
             if (r.claveIncorrecta) {
                 if (credencial.token) {
@@ -802,27 +861,22 @@ listContainer.innerHTML += `
             return r.error || porDefecto;
         }
 
-        // 'registro' o 'aprobacion': define qué acceso se pide y qué ventana se abre después
         let modoClave = 'registro';
 
         function abrirAprobacion() { modoClave = 'aprobacion'; iniciarAcceso(); }
         function abrirRegistro()  { modoClave = 'registro';  iniciarAcceso(); }
 
-        // OJO: antes de pedirBiometria() no debe haber ningún "await": el celular solo la permite justo después de un toque.
         async function iniciarAcceso() {
             credencial = {};
             const sesion = sesionLocal(modoClave);
             if (sesion && lsLeer(LS_BIO)) {
-                // Dentro de los 7 días desde la última confirmación: entra directo, sin pedir nada
                 if (Date.now() < (lsLeer(LS_BIOOK) || 0)) { await entrarConToken(sesion.token); return; }
-                // Pasados los 7 días: se refresca el ingreso con la huella/rostro
                 const ok = await pedirBiometria();
                 if (ok) {
                     lsGuardar(LS_BIOOK, Date.now() + DIAS_REFRESCO_BIO * 24 * 60 * 60 * 1000);
                     await entrarConToken(sesion.token);
                     return;
                 }
-                // cancelada o fallida: se pide la contraseña
             } else if (sesion) {
                 await entrarConToken(sesion.token);
                 return;
@@ -883,7 +937,8 @@ listContainer.innerHTML += `
             document.getElementById('passModal').style.display = 'none';
             document.getElementById('regModal').style.display = 'none';
             document.getElementById('aprModal').style.display = 'none';
-            peticionApr++;            // descarta cualquier búsqueda de pendientes en curso
+            document.getElementById('resumenModal').style.display = 'none';
+            peticionApr++;
             pendientesApr = [];
         }
 
@@ -891,7 +946,7 @@ listContainer.innerHTML += `
             const huboCambios = aprCambios;
             aprCambios = false;
             cerrarModales();
-            if (huboCambios) renderCalendar();   // refresca el calendario con las aprobaciones nuevas
+            if (huboCambios) renderCalendar();
         }
 
         async function verificarClave() {
@@ -905,7 +960,6 @@ listContainer.innerHTML += `
 
             btn.disabled = true;
 
-            // El permiso de huella/rostro se pide ahora mismo (justo tras el toque), antes de esperar al servidor.
             let bioIdNueva = null;
             if (quiereBio) {
                 msg.style.color = '#64748b';
@@ -923,7 +977,6 @@ listContainer.innerHTML += `
                     lsGuardar(LS_PREF, { recordar: recordar, bio: quiereBio });
                     if (r.token) guardarSesionLocal(r.rol || modoClave, r.token, r.expira);
                     if (bioIdNueva && r.token) lsGuardar(LS_BIO, bioIdNueva);
-                    // Entró con la contraseña: el ingreso queda fresco 7 días más
                     if (r.token && lsLeer(LS_BIO)) lsGuardar(LS_BIOOK, Date.now() + DIAS_REFRESCO_BIO * 24 * 60 * 60 * 1000);
                     credencial = r.token ? { token: r.token } : { clave: clave };
                     abrirDestino();
@@ -939,7 +992,6 @@ listContainer.innerHTML += `
             }
         }
 
-        // Quita este equipo de la lista de equipos recordados (y la huella/rostro guardada)
         async function olvidarEquipo() {
             const tokens = Object.values(lsLeer(LS_SESIONES) || {}).map(x => x && x.token).filter(Boolean);
             lsBorrar(LS_SESIONES);
@@ -955,7 +1007,6 @@ listContainer.innerHTML += `
         }
 
         function prepararFormulario() {
-            // Llenamos las listas de hora/minutos una sola vez
             const selHH = document.getElementById('rHH');
             if (selHH.options.length === 1) {
                 for (let h = 1; h <= 12; h++) selHH.add(new Option(h, h));
@@ -973,13 +1024,12 @@ listContainer.innerHTML += `
             document.getElementById('regModal').style.display = 'flex';
         }
 
-        // Arma la hora como "2:30 PM", el formato que ya usa tu hoja. Devuelve null si está incompleta.
         function leerHora() {
             const h = document.getElementById('rHH').value;
             const m = document.getElementById('rMM').value;
             const ap = document.getElementById('rAP').value;
-            if (!h && !m && !ap) return "";          // sin hora
-            if (!h || !ap) return null;               // incompleta
+            if (!h && !m && !ap) return "";
+            if (!h || !ap) return null;
             return `${h}:${m || '00'} ${ap}`;
         }
 
@@ -1032,7 +1082,6 @@ listContainer.innerHTML += `
             }
         }
 
-        // ===================== APROBACIÓN =====================
         let pendientesApr = [];
         let peticionApr = 0;
         let aprCambios = false;
@@ -1070,7 +1119,7 @@ listContainer.innerHTML += `
             lista.innerHTML = '<div class="apr-vacio"><i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Buscando cirugías sin aprobación...</div>';
             try {
                 const r = await enviarAlServidor({ action: 'pendientesAprobacion', ...credencial, fecha: fecha });
-                if (miPeticion !== peticionApr) return;   // se eligió otra fecha o se cerró la ventana
+                if (miPeticion !== peticionApr) return;
                 if (!r.ok) {
                     lista.innerHTML = '';
                     msg.style.color = '#c62828';
@@ -1088,7 +1137,6 @@ listContainer.innerHTML += `
             }
         }
 
-        // Lista desplegable con las aprobaciones ya usadas (únicas, sin vacías). Igual se puede escribir una nueva.
         function cargarOpcionesAprobacion(opciones) {
             const dl = document.getElementById('aprOpciones');
             dl.innerHTML = '';
@@ -1175,7 +1223,7 @@ listContainer.innerHTML += `
                     let texto = r.guardadas === 1 ? "✓ 1 aprobación guardada." : `✓ ${r.guardadas} aprobaciones guardadas.`;
                     const omitidas = r.omitidas || [];
                     if (omitidas.length > 0) texto += " No se guardó: " + omitidas.join("; ") + ".";
-                    await cargarPendientes(true);          // muestra solo los que siguen sin aprobación
+                    await cargarPendientes(true);
                     msg.style.color = omitidas.length > 0 ? '#c62828' : '#2e7d32';
                     msg.innerText = texto;
                 } else {
@@ -1199,6 +1247,155 @@ listContainer.innerHTML += `
             document.getElementById('syncBtnContainer').style.display = 'grid';
             document.getElementById('fixedDetailsHeader').style.display = 'none';
         }
+
+        let ultimoResumenData = null;
+
+        function cerrarResumenModal() {
+            document.getElementById('resumenModal').style.display = 'none';
+        }
+
+        async function abrirResumenImplantes(index, fechaFormateada) {
+            const cirugia = cirugiasActuales[index];
+            if (!cirugia) return;
+
+            if (!cirugia.linkCertificado) {
+                alert("Esta cirugía aún no tiene un certificado cargado en Drive para escanear.");
+                return;
+            }
+
+            ultimoResumenData = null;
+            document.getElementById('btnPdfResumen').disabled = true;
+            document.getElementById('resMsg').innerText = '';
+            document.getElementById('resTotales').innerText = '';
+            document.getElementById('resMeta').innerHTML =
+                `<b>${esc(cirugia.paciente || 'Sin nombre')}</b>` +
+                (cirugia.ci ? ` · C.I. ${esc(cirugia.ci)}` : '') +
+                ` · ${esc(fechaFormateada)} · ${esc(cirugia.clinica || 'Clínica N/A')}<br>` +
+                `Cirujano: ${esc(cirugia.medico || 'N/A')} · Aprobación: ${esc(cirugia.autorizacion || 'N/A')}`;
+
+            document.getElementById('resContenido').innerHTML =
+                '<div class="apr-vacio"><i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Analizando etiquetas y texto escrito del certificado...</div>';
+            document.getElementById('resumenModal').style.display = 'flex';
+
+            try {
+                const params = new URLSearchParams({
+                    action: 'resumenCertificado',
+                    link: cirugia.linkCertificado
+                });
+
+                const resp = await fetch(`${WEB_APP_URL}?${params.toString()}`);
+                const json = await resp.json();
+
+                if (!json.ok) {
+                    document.getElementById('resContenido').innerHTML = '';
+                    document.getElementById('resMsg').style.color = '#c62828';
+                    document.getElementById('resMsg').innerText = json.error || 'No se pudo analizar el certificado.';
+                    return;
+                }
+
+                ultimoResumenData = {
+                    cabecera: {
+                        paciente: cirugia.paciente || '',
+                        ci: cirugia.ci || '',
+                        fecha: fechaFormateada,
+                        clinica: cirugia.clinica || '',
+                        medico: cirugia.medico || '',
+                        autorizacion: cirugia.autorizacion || ''
+                    },
+                    items: json.items || []
+                };
+
+                pintarTablaResumen(ultimoResumenData.items);
+                document.getElementById('btnPdfResumen').disabled = false;
+            } catch (err) {
+                document.getElementById('resContenido').innerHTML = '';
+                document.getElementById('resMsg').style.color = '#c62828';
+                document.getElementById('resMsg').innerText = 'Error de conexión al escanear el certificado.';
+            }
+        }
+
+        function pintarTablaResumen(items) {
+            const cont = document.getElementById('resContenido');
+            const totEl = document.getElementById('resTotales');
+
+            if (!items || items.length === 0) {
+                cont.innerHTML = '<div class="apr-vacio">No se detectaron implantes en etiquetas ni en el recuadro escrito.</div>';
+                totEl.innerText = '';
+                return;
+            }
+
+            let totalUnidades = 0;
+            let dudas = 0;
+
+            const filasHtml = items.map(it => {
+                const cantNum = parseFloat(String(it.cantidad || '0').replace(',', '.'));
+                if (!isNaN(cantNum)) totalUnidades += cantNum;
+                if (it.revisar) dudas++;
+
+                const fuenteTxt = (it.fuente === 'Escrito' ? 'Escrito' : 'Etiqueta') + (it.revisar ? '*' : '');
+                const claseFuente = it.revisar ? 'res-revisar' : '';
+
+                return `
+                    <tr>
+                        <td><b>${esc(it.cantidad || '1')}</b></td>
+                        <td>${esc(it.referencia || '-')}</td>
+                        <td>${esc(it.producto || '-')}${it.lote ? `<br><small style="color:#64748b;">Lote: ${esc(it.lote)}</small>` : ''}</td>
+                        <td class="${claseFuente}">${esc(fuenteTxt)}</td>
+                    </tr>`;
+            }).join('');
+
+            cont.innerHTML = `
+                <table class="res-table">
+                    <thead>
+                        <tr>
+                            <th style="width:12%;">Cant.</th>
+                            <th style="width:26%;">Ref. / Cód.</th>
+                            <th style="width:42%;">Producto</th>
+                            <th style="width:20%;">Origen</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filasHtml}</tbody>
+                </table>`;
+
+            totEl.innerText = `Referencias: ${items.length} · Unidades: ${totalUnidades}` +
+                (dudas > 0 ? ` · (${dudas} con * por verificar)` : '');
+        }
+
+        async function exportarResumenPdf() {
+            if (!ultimoResumenData) return;
+            const pestanaNueva = window.open('', '_blank');
+            if (pestanaNueva) {
+                pestanaNueva.document.write('<p style="font-family:sans-serif;padding:20px;color:#475569;">Generando PDF resumen...</p>');
+            }
+
+            try {
+                const resp = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'pdfResumenCertificado',
+                        ...ultimoResumenData
+                    })
+                });
+                const json = await resp.json();
+
+                if (json.ok && json.pdf) {
+                    const base64Data = json.pdf.split(',')[1];
+                    const byteChars = atob(base64Data);
+                    const byteNums = new Array(byteChars.length);
+                    for (let n = 0; n < byteChars.length; n++) byteNums[n] = byteChars.charCodeAt(n);
+                    const blobUrl = URL.createObjectURL(new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' }));
+                    if (pestanaNueva) pestanaNueva.location.href = blobUrl;
+                    else window.open(blobUrl, '_blank');
+                } else {
+                    if (pestanaNueva) pestanaNueva.close();
+                    alert(json.error || 'No se pudo generar el PDF resumen.');
+                }
+            } catch (err) {
+                if (pestanaNueva) pestanaNueva.close();
+                alert('Error de conexión al generar el PDF resumen.');
+            }
+        }
     </script>
 
 <script>
@@ -1214,7 +1411,7 @@ listContainer.innerHTML += `
         });
 
         let lastCheck = localStorage.getItem('last_webapp_version');
-        let currentVersion = "2026.11.18.2";
+        let currentVersion = "2026.12.09.1";
 
         if (lastCheck && lastCheck !== currentVersion) {
             localStorage.setItem('last_webapp_version', currentVersion);
@@ -1231,19 +1428,14 @@ listContainer.innerHTML += `
         }
     })();
 
-    // Verde (sin link en Drive) -> abre el certificado EN BLANCO para llenarlo a mano (ya no se descarga solo).
-    // Rojo (con link en Drive)   -> abre el certificado YA FIRMADO/escaneado que se subió a Drive.
     async function verOSubirCertificado(index, fechaFormateada) {
         const cirugia = cirugiasActuales[index];
 
         if (cirugia.linkCertificado) {
-            // Ya existe el PDF firmado en Drive -> lo abrimos en pestaña nueva
             window.open(cirugia.linkCertificado, '_blank');
             return;
         }
 
-        // Abrimos la pestaña YA MISMO, en el mismo clic del usuario (esto evita que el navegador
-        // la bloquee como pop-up, ya que ocurre antes del fetch asíncrono). La llenamos después.
         const pestanaNueva = window.open('', '_blank');
         if (pestanaNueva) {
             pestanaNueva.document.write('<p style="font-family:sans-serif;padding:20px;color:#475569;">Generando certificado...</p>');
@@ -1267,8 +1459,7 @@ listContainer.innerHTML += `
             let json = await resp.json();
 
             if (json.pdf) {
-                // Convertimos el PDF en Blob y lo cargamos en la pestaña que ya abrimos.
-                const base64Data = json.pdf.split(',')[1]; // quitamos el prefijo "data:application/pdf;base64,"
+                const base64Data = json.pdf.split(',')[1];
                 const byteCharacters = atob(base64Data);
                 const byteNumbers = new Array(byteCharacters.length);
                 for (let n = 0; n < byteCharacters.length; n++) {
@@ -1279,10 +1470,8 @@ listContainer.innerHTML += `
                 const blobUrl = URL.createObjectURL(blob);
 
                 if (pestanaNueva) {
-                    // Navegación directa al PDF (sin iframe) -> esto es lo que funciona bien en Android/Chrome.
                     pestanaNueva.location.href = blobUrl;
                 } else {
-                    // El navegador bloqueó la pestaña de todas formas (poco común) -> lo intentamos de nuevo
                     window.open(blobUrl, '_blank');
                 }
             } else {
