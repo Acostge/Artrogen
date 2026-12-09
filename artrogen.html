@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
     <title>ARTROGEN - Calendario Quirúrgico</title>
-<link rel="manifest" href="./manifest.json?v=1.18">
+<link rel="manifest" href="./manifest.json?v=1.12">
 
 <link rel="icon" type="image/png" sizes="192x192" href="A.png">
 <link rel="icon" type="image/png" sizes="512x512" href="A.png">
@@ -387,7 +387,14 @@
             padding: 8px 10px;
             margin-bottom: 10px;
             line-height: 1.4;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+            column-gap: 10px;
+            row-gap: 2px;
         }
+        .res-meta .izq { text-align: left; min-width: 0; overflow-wrap: anywhere; }
+        .res-meta .der { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+        .res-meta b { color: #0f172a; }
         .res-table {
             width: 100%;
             border-collapse: collapse;
@@ -1250,6 +1257,15 @@
 
         let ultimoResumenData = null;
 
+        // Cantidad siempre con el mismo formato: número entero sin ceros a la izquierda (01 -> 1, "2 und" -> 2)
+        function normalizarCantidad(v) {
+            const t = String(v == null ? '' : v).trim();
+            const m = t.match(/\d+(?:[.,]\d+)?/);
+            if (!m) return '1';
+            const n = parseFloat(m[0].replace(',', '.'));
+            return String(isNaN(n) ? 1 : n);
+        }
+
         function cerrarResumenModal() {
             document.getElementById('resumenModal').style.display = 'none';
         }
@@ -1268,10 +1284,10 @@
             document.getElementById('resMsg').innerText = '';
             document.getElementById('resTotales').innerText = '';
             document.getElementById('resMeta').innerHTML =
-                `<b>${esc(cirugia.paciente || 'Sin nombre')}</b>` +
-                (cirugia.ci ? ` · C.I. ${esc(cirugia.ci)}` : '') +
-                ` · ${esc(fechaFormateada)} · ${esc(cirugia.clinica || 'Clínica N/A')}<br>` +
-                `Cirujano: ${esc(cirugia.medico || 'N/A')} · Aprobación: ${esc(cirugia.autorizacion || 'N/A')}`;
+                `<div class="izq"><b>${esc(cirugia.paciente || 'Sin nombre')}</b>${cirugia.ci ? `, C.I. ${esc(cirugia.ci)}` : ''}</div>` +
+                `<div class="der">${esc(cirugia.clinica || 'Clínica N/A')}</div>` +
+                `<div class="izq">Cirujano: ${esc(cirugia.medico || 'N/A')}</div>` +
+                `<div class="der">${esc(fechaFormateada)}</div>`;
 
             document.getElementById('resContenido').innerHTML =
                 '<div class="apr-vacio"><i class="fa-solid fa-spinner fa-spin"></i>&nbsp; Analizando etiquetas y texto escrito del certificado...</div>';
@@ -1302,7 +1318,7 @@
                         medico: cirugia.medico || '',
                         autorizacion: cirugia.autorizacion || ''
                     },
-                    items: json.items || []
+                    items: (json.items || []).map(it => ({ ...it, cantidad: normalizarCantidad(it.cantidad) }))
                 };
 
                 pintarTablaResumen(ultimoResumenData.items);
@@ -1411,7 +1427,7 @@
         });
 
         let lastCheck = localStorage.getItem('last_webapp_version');
-        let currentVersion = "2026.12.09.1";
+        let currentVersion = "2026.12.09.3";
 
         if (lastCheck && lastCheck !== currentVersion) {
             localStorage.setItem('last_webapp_version', currentVersion);
