@@ -25,6 +25,7 @@ button{cursor:pointer;border:0;background:none;color:inherit}
 .refbtn{width:28px;height:28px;border-radius:50%;background:#ffffff1c;color:#fff;display:inline-grid;place-items:center;font-size:15px;line-height:1;flex:none;margin-left:2px;transition:background .15s,transform .15s}
 .refbtn:hover{background:#ffffff30}
 .refbtn:active{background:#ffffff42;transform:rotate(-45deg) scale(.95)}
+.refbtn.spin{animation:girar .8s linear infinite;pointer-events:none}@keyframes girar{to{transform:rotate(-360deg)}}
 .mes{margin-left:auto;display:flex;align-items:center;gap:6px;background:#ffffff1c;border-radius:10px;padding:5px 8px}
 .mes button{color:#fff;font-size:20px;line-height:1;padding:2px 8px;border-radius:6px}.mes button:active{background:#ffffff30}
 .mes select{background:transparent;color:#fff;border:0;font-size:14px;font-weight:600;outline:none;appearance:none;-webkit-appearance:none;padding:4px 6px}
@@ -125,13 +126,21 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
 .xl .mono{font-size:10.5px}
 .xl tr.sus td{color:#9AA3B8}.xl tr.sus td.pac{text-decoration:line-through;text-decoration-color:#C5CBDB}.xl tr.sus .susp{text-decoration:none;display:inline-block}.xl tr.sus .ap{color:#B3BACB}
 @media (min-width:861px){
-  .app{min-height:100vh;display:flex;flex-direction:column}.content{flex:1;padding:14px 22px 12px;display:flex;flex-direction:column}
-  .kpis{display:flex;gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;order:5;margin-top:auto;position:sticky;bottom:12px;z-index:8;box-shadow:0 6px 18px rgba(16,24,40,.12)}
+  .app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .content{flex:1;min-height:0;padding:14px 22px 12px;display:flex;flex-direction:column;overflow-y:auto}
+  .kpis{display:flex;gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;order:5;flex:none;box-shadow:0 4px 14px rgba(16,24,40,.10)}
   .kpis .k{border:0;border-radius:0;border-right:1px solid #E6E9F2;padding:9px 18px;background:transparent;flex:none}
   .kpis .k:before{display:none}.kpis .k small{font-size:10px}.kpis .k b{font-size:19px;margin:2px 0 0}.kpis .k span{display:none}
   .kpis .k.fin{margin-left:auto;background:var(--navy);color:#fff;border:0;border-right:0}.kpis .k.fin small{color:#ffffffb0}
   .kpis .liqbtn{display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:var(--navy2);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:0 26px;border-left:1px solid #ffffff30}.kpis .liqbtn:hover{background:#1D4C9E}
-  .grid{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:12px}.left{gap:12px}
+  .grid{display:flex;align-items:stretch;flex:1;min-height:0;gap:0;margin-bottom:12px}.left{flex:1;min-width:0;min-height:0;gap:12px}
+  .filters{flex:none}
+  #boxCx,#boxImp{display:flex;flex-direction:column}#boxCx:empty,#boxImp:empty{display:none}
+  #boxCx{flex:1;min-height:150px}#boxImp{flex:none}
+  #boxCx>.panel{flex:1;min-height:0;display:flex;flex-direction:column}
+  #boxCx .only-desk{flex:1;min-height:0;display:flex;flex-direction:column}
+  #boxCx .tw{flex:1;min-height:0;max-height:none}
+  #boxImp .tw{max-height:clamp(100px,19vh,210px)}
   .filters{flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:12px;padding:0;background:none;border:0;z-index:5}
   .filters .fr{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px 10px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px}
   .filters .fl{width:auto}
@@ -143,7 +152,6 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
   .filters .ddb{min-width:0;box-shadow:none;border:1px solid #C9D0E0;border-radius:8px;padding:6px 10px;font-size:12.5px}
   .filters .pop{top:36px;min-width:240px}
   .box{border-radius:8px;border-color:#BFC7DA}.bh{padding:9px 14px}.bh h2{font-size:13.5px}
-  .tw{max-height:clamp(340px,60vh,700px)}
   .lq .ln{grid-template-columns:1fr 90px 90px 90px}
   #panRdv{display:none}
   .side{display:none;position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45);align-items:center;justify-content:center;padding:20px}
@@ -153,6 +161,9 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
   .lqx{display:block;position:absolute;top:12px;right:14px;font-size:16px;line-height:1;padding:6px 9px;border-radius:8px;color:var(--mut)}.lqx:hover{background:#F2F4F7;color:var(--ink)}
 }
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:861px) and (max-width:1180px){.kpis .k{padding:8px 10px}.kpis .k b{font-size:16px}.kpis .k small{font-size:9px}.kpis .liqbtn{padding:0 14px;font-size:11px}}
+.lq .ln.sub{font-weight:800;background:#F5F7FB;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:6px}
+.lq .ln.sec{display:block;font-size:10.5px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;padding:12px 0 5px}
 
 /* ---------- celular ---------- */
 @media (max-width:860px){
@@ -199,6 +210,7 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
   .top{background:#fff;color:#000;padding:0 0 10px}.logo{display:none}.ttl p{color:#444}
   .content{padding:0}.tw{max-height:none;overflow:visible}th{position:static}.grid{grid-template-columns:1fr}
   .only-mob{display:none!important}.only-desk{display:block!important}
+  .app{height:auto;overflow:visible}.content{overflow:visible}.grid{display:block}.liqbtn{display:none!important}#boxCx .tw,#boxImp .tw{max-height:none;overflow:visible}
   .app .side{display:flex!important;position:static;background:none;padding:0}.lqx{display:none!important}#panRdv{display:none!important}
   .k,.panel{break-inside:avoid;box-shadow:none}
 }
@@ -210,7 +222,7 @@ td.n,th.n{text-align:right}td.n{font-weight:800;font-size:14px}.mono{font-family
     <a class="logo" href="./index.html" title="Volver a la portada">GA</a>
     <div class="ttl">
       <h1>Relación de pagos · Germán Acosta</h1>
-      <button type="button" class="refbtn" data-act="refresh" title="Actualizar página" aria-label="Actualizar página">↻</button>
+      <button type="button" class="refbtn" data-act="refresh" title="Actualizar datos" aria-label="Actualizar datos">↻</button>
     </div>
     <div class="mes">
       <button type="button" data-act="prev" aria-label="Mes anterior">‹</button>
@@ -288,10 +300,12 @@ function sesionVencida(cred){
 }
 
 /* ---------------- carga ---------------- */
-async function cargar(){
+async function cargar(silencioso){
   const cred=obtenerCredencial();
   if(!cred){ salir(); return; }
-  $('loading').style.display='flex'; $('err').classList.add('hidden');
+  if(!silencioso) $('loading').style.display='flex';
+  $('err').classList.add('hidden');
+  const pos=silencioso?['#boxCx .tw','#boxImp .tw'].map(q=>{ const x=document.querySelector(q); return x?x.scrollTop:0; }):null;
   try{
     const resp=await fetch(WEB_APP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify(Object.assign({action:'relacionPagos',mm:mesSel+1,ano:anoSel},cred))});
@@ -302,6 +316,7 @@ async function cargar(){
     if(fInst!=='Todos' && !opcionesPersonas('instrumentista').some(o=>o.k===fInst)) fInst='Todos';
     if(fTr!=='Todos' && !opcionesPersonas('transportista').some(o=>o.k===fTr)) fTr='Todos';
     render();
+    if(pos) ['#boxCx .tw','#boxImp .tw'].forEach((q,i)=>{ const x=document.querySelector(q); if(x) x.scrollTop=pos[i]; });
   }catch(e){
     $('errTxt').textContent = (e && e.message && e.message!=='Failed to fetch') ? e.message : 'Error de conexión. Intente de nuevo.';
     $('err').classList.remove('hidden');
@@ -316,7 +331,8 @@ function totales(){
   D.alquileres.forEach(a=>t.ALQ+=a.monto);
   return t;
 }
-function abonosTot(){ const a={IN:0,OUT:0,Bs:0}; D.abonos.forEach(x=>{ if(x.cat) a[x.cat]+=x.monto; }); return a; }
+function sumAb(l){ const a={IN:0,OUT:0,Bs:0}; (l||[]).forEach(x=>{ if(x.cat) a[x.cat]+=x.monto; }); return a; }
+function abonosTot(){ return sumAb(D.abonos); }
 function saldo(){ const t=totales(), a=abonosTot(), c=D.cierre; return {IN:c.IN+t.IN+t.IMP+t.ALQ-a.IN, OUT:c.OUT+t.OUT-a.OUT, Bs:c.Bs+t.Bs-a.Bs}; }
 function listaRdv(){
   const m={}; D.cirugias.forEach(c=>{ if(c.rdv) m[c.rdv]=(m[c.rdv]||0)+1; });
@@ -386,13 +402,13 @@ function render(){
      <div class="k" style="--c:var(--bs)"><small>IN Bs</small><b>${usd(t.Bs)}</b><span>${nBs} cirugías</span></div>
      <div class="k" style="--c:var(--imp)"><small>Importaciones</small><b>${usd(t.IMP)}</b><span>${D.importaciones.length} importaciones</span></div>
      <div class="k" style="--c:var(--navy2)"><small>Alquileres</small><b>${usd(t.ALQ)}</b><span>${D.alquileres.length} alquileres</span></div>
-     <div class="k fin" style="--c:#fff"><small>Saldo final</small><b>${usd(totalCinco)}</b><span>Suma de las 5 categorías</span></div>
+     <div class="k fin" style="--c:#fff"><small>Total del mes</small><b>${usd(totalCinco)}</b><span>Suma de las 5 categorías</span></div>
      <button type="button" class="k liqbtn" data-act="liq">Liquidación</button>`;
 
   const totFil = v.cx.reduce((a,c)=>a+c.monto,0)+v.imp.reduce((a,c)=>a+c.monto,0)+v.alq.reduce((a,c)=>a+c.monto,0);
   $('mkpi').innerHTML =
     `<div class="k" style="--c:var(--in)"><small>Total filtrado</small><b>${usd(totFil)}</b><span>${v.cx.length+v.imp.length+v.alq.length} registros</span></div>
-     <div class="k fin" style="--c:#fff"><small>Saldo final</small><b>${usd(totalCinco)}</b><span>5 categorías del mes</span></div>`;
+     <div class="k fin" style="--c:#fff"><small>Total del mes</small><b>${usd(totalCinco)}</b><span>5 categorías del mes</span></div>`;
 
   // filtros
   const rd=listaRdv();
@@ -444,7 +460,7 @@ function render(){
     +v.alq.map((a,k)=>`<tr><td class="xn">${v.imp.length+k+1}</td><td class="f">${esc(corta(a.fecha))}</td><td class="pac">${esc(a.paciente)}<div class="ci">Alquiler de instrumental</div></td><td>${esc(a.clinica)}</td><td>${esc(a.medico)}</td><td>${esc(a.sistema)}</td><td>${esc(a.instrumentista||'—')}</td><td>${esc(a.transportista||'—')}</td><td>${esc(a.rdv||'—')}</td><td class="c">${chipCat('IN')}</td><td class="n">${usd(a.monto)}</td></tr>`).join('');
   let deskIA='';
   if(hayFiltroPersona() && fCat==='IMPORTACIONES') deskIA=`<div class="vacio">Las importaciones no tienen RDV, instrumentista ni transportista. Deje esos filtros en «Todos» para verlas.</div>`;
-  else if(filasIA) deskIA=`<table class="xl"><colgroup>${CGXL}</colgroup><thead><tr><th class="xn"></th><th>Fecha</th><th>Proveedor / Paciente</th><th>Clínica</th><th>Doctor (a)</th><th>Descripción / Sistema</th><th>Tracking / Instrum.</th><th>Agente / Transp.</th><th>RDV</th><th style="text-align:center">Cat.</th><th class="n">Monto</th></tr></thead><tbody>${filasIA}</tbody></table>`;
+  else if(filasIA) deskIA=`<div class="tw"><table class="xl"><colgroup>${CGXL}</colgroup><thead><tr><th class="xn"></th><th>Fecha</th><th>Proveedor / Paciente</th><th>Clínica</th><th>Doctor (a)</th><th>Descripción / Sistema</th><th>Tracking / Instrum.</th><th>Agente / Transp.</th><th>RDV</th><th style="text-align:center">Cat.</th><th class="n">Monto</th></tr></thead><tbody>${filasIA}</tbody></table></div>`;
   else deskIA=`<div class="vacio">Sin importaciones ni alquileres este mes.</div>`;
   if(partes){
     $('boxImp').innerHTML=`<div class="panel box"><div class="bh"><h2>Importaciones y alquileres</h2><span class="cnt">${n}</span><span class="ord">Se suman a IN</span></div>
@@ -453,16 +469,24 @@ function render(){
 
   // liquidación
   const a=abonosTot(), hayAbo=D.abonos.length>0;
+  const sig=D.abonosSig||[], aS=sumAb(sig);
+  const mS=(mesSel+1)%12, yS=mesSel===11?anoSel+1:anoSel, nomSig=MESES[mS]+(yS!==anoSel?' '+yS:'');
+  const enCurso=(mS===_hoy.getMonth() && yS===_hoy.getFullYear());
+  const fin={IN:s.IN-aS.IN, OUT:s.OUT-aS.OUT, Bs:s.Bs-aS.Bs};
   const celda=(x)=> x>0 ? `<span class="pen"><b>${num(x)}</b></span>` : (x===0 ? '<span class="ok">0 ✓</span>' : `<span style="color:#B42318;font-weight:700">${num(x)}</span>`);
+  const lineaAb=x=>`<div class="ln ab"><span>Abono · ${esc(corta(x.fecha))}</span><span>${x.cat==='IN'?'−'+num(x.monto):'—'}</span><span>${x.cat==='OUT'?'−'+num(x.monto):'—'}</span><span>${x.cat==='Bs'?'−'+num(x.monto):'—'}</span></div>`;
   $('panLiq').innerHTML = `<button type="button" class="lqx" data-act="liqclose" aria-label="Cerrar">✕</button><h3>Liquidación · ${esc(mesTxt)}</h3>
     <div class="ln hd"><span></span><span>IN</span><span>OUT</span><span>IN Bs</span></div>
     <div class="ln"><span>Cierre mes anterior</span><span>${num(D.cierre.IN)}</span><span>${num(D.cierre.OUT)}</span><span>${num(D.cierre.Bs)}</span></div>
     <div class="ln"><span>Subtotal del mes</span><span>${num(t.IN+t.IMP+t.ALQ)}</span><span>${num(t.OUT)}</span><span>${num(t.Bs)}</span></div>
-    ${D.abonos.map(x=>`<div class="ln ab"><span>Abono · ${esc(corta(x.fecha))}</span><span>${x.cat==='IN'?'−'+num(x.monto):'—'}</span><span>${x.cat==='OUT'?'−'+num(x.monto):'—'}</span><span>${x.cat==='Bs'?'−'+num(x.monto):'—'}</span></div>`).join('')}
-    ${hayAbo?'':'<div class="ln" style="color:var(--mut)"><span>Sin abonos este mes</span><span></span><span></span><span></span></div>'}
-    <div class="ln tt"><span>SALDO FINAL</span>${celda(s.IN)}${celda(s.OUT)}${celda(s.Bs)}</div>
+    ${D.abonos.map(lineaAb).join('')}
+    ${hayAbo?'':'<div class="ln" style="color:var(--mut)"><span>Sin abonos en '+esc(MESES[mesSel])+'</span><span></span><span></span><span></span></div>'}
+    ${sig.length?`<div class="ln sub"><span>Saldo al cierre de ${esc(MESES[mesSel])}</span><span>${num(s.IN)}</span><span>${num(s.OUT)}</span><span>${num(s.Bs)}</span></div>
+    <div class="ln sec">Abonos de ${esc(nomSig)}${enCurso?' (mes en curso)':''}</div>${sig.map(lineaAb).join('')}`
+      :`<div class="ln" style="color:var(--mut)"><span>Sin abonos de ${esc(nomSig)}${enCurso?' (mes en curso)':''} todavía</span><span></span><span></span><span></span></div>`}
+    <div class="ln tt"><span>SALDO FINAL</span>${celda(fin.IN)}${celda(fin.OUT)}${celda(fin.Bs)}</div>
     ${t.nSin?`<div class="warn">⚠ ${t.nSin} cirugía(s) con monto pero sin categoría (IN/OUT/Bs): ${usd(t.sin)} no suman en ninguna columna.</div>`:''}
-    ${D.abonos.some(x=>!x.cat)?'<div class="warn">⚠ Hay abonos sin categoría válida en la pestaña Abonos.</div>':''}`;
+    ${D.abonos.some(x=>!x.cat)||sig.some(x=>!x.cat)?'<div class="warn">⚠ Hay abonos sin categoría válida en la pestaña Abonos.</div>':''}`;
 
   // por RDV
   const pr=porRdv(), mx=Math.max(1,...pr.map(x=>x.t));
@@ -495,7 +519,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(!el){ if(ddAbierto && !e.target.closest('.dd')){ ddAbierto=false; if(D) render(); } return; }
   const act=el.dataset.act, v=el.dataset.v;
-  if(act==='refresh') window.location.reload();
+  if(act==='refresh'){ if(!el.classList.contains('spin')){ el.classList.add('spin'); const t0=Date.now(); cargar(true).finally(()=>setTimeout(()=>el.classList.remove('spin'),Math.max(0,600-(Date.now()-t0)))); } }
   else if(act==='prev') moverMes(-1);
   else if(act==='next') moverMes(1);
   else if(act==='retry') cargar();
