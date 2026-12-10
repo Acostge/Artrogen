@@ -560,7 +560,7 @@ if(window.visualViewport) window.visualViewport.addEventListener('resize',ajusta
     if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(function(regs){ for(let r of regs) r.update(); }); }
   });
   let lastCheck=null; try{ lastCheck=localStorage.getItem('last_webapp_version'); }catch(e){}
-  let currentVersion="2026.11.18.1";
+  let currentVersion="2026.12.10.1";
   if(lastCheck && lastCheck!==currentVersion){
     try{ localStorage.setItem('last_webapp_version',currentVersion); }catch(e){}
     if('caches' in window){ caches.keys().then(function(n){ for(let x of n) caches.delete(x); }); }

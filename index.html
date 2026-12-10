@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="A.png">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
-        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background-color: #ffffff; }
-        body { background-color: #ffffff; position: fixed; inset: 0; width: 100%; }
+        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+        body { background-color: #f4f6f9; position: fixed; inset: 0; width: 100%; }
         .portada {
             width: 100%; max-width: 440px; margin: 0 auto; height: 100%; overflow: hidden;
             background: #ffffff; display: flex; flex-direction: column;
@@ -43,6 +43,7 @@
         .tarjeta.ficha h2 { color: #083264; }
         .flecha { width: 20px; height: 20px; color: #94a3b8; flex-shrink: 0; }
         .textos p { font-size: 13px; color: #64748b; margin-top: 6px; line-height: 1.35; }
+
         /* ===== Botón discreto GA (Relación de pagos) ===== */
         .ga { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); width: 28px; height: 28px; border-radius: 50%; border: none; background: #0B2A5B; color: #ffffff; font-size: 9.5px; font-weight: 800; letter-spacing: .3px; opacity: .4; cursor: pointer; display: grid; place-items: center; z-index: 5; transition: opacity .2s, transform .15s; }
         .ga:hover { opacity: .85; }
@@ -131,7 +132,7 @@
     (function() {
         let lastCheck = null;
         try { lastCheck = localStorage.getItem('last_webapp_version'); } catch (e) {}
-        let currentVersion = "2026.12.09.3";
+        let currentVersion = "2026.12.10.1";
 
         if (lastCheck && lastCheck !== currentVersion) {
             try { localStorage.setItem('last_webapp_version', currentVersion); } catch (e) {}
@@ -144,6 +145,7 @@
         }
     })();
 </script>
+
 <script>
     // ===== Acceso a la Relación de pagos: misma clave y mismo sistema de equipos recordados que "Aprobación" =====
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx7c14H0353JWlWcYh0_soIDWtXhmMDXF5GEuEon54X0OghM6ATtdbgWzdra4SIBg-L6w/exec";
