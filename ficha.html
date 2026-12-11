@@ -211,6 +211,12 @@
             padding: 3px 12px; border-radius: 10px;
             font-size: 0.85rem; font-weight: 800; letter-spacing: 0.5px;
         }
+        select.badge-anio {
+            width: auto; border: none; cursor: pointer; outline: none;
+            padding: 4px 28px 4px 12px; background-color: #9fd6ee; color: #083264;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23083264' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat; background-position: right 9px center; background-size: 11px;
+        }
 
         .ranking-table {
             width: 100%;
@@ -373,7 +379,7 @@
         <!-- SECCIÓN VISTA INICIAL: TABLA DE BIENVENIDA -->
         <div id="home-content" class="scrollable-content">
             <div class="ranking-card">
-                <h3>🏆 TOP 10 - RANKING POR ESPECIALISTA <span id="anio-top" class="badge-anio"></span></h3>
+                <h3>🏆 TOP 10 - RANKING POR ESPECIALISTA <select id="anio-top" class="badge-anio" aria-label="Año del ranking"></select></h3>
                 <table class="ranking-table">
                     <thead>
                         <tr>
@@ -465,7 +471,7 @@
         (function () {
             let lastCheck = null;
             try { lastCheck = localStorage.getItem('last_webapp_version_ficha'); } catch (e) {}
-            const currentVersion = "2026.12.06.1";
+            const currentVersion = "2026.12.10.1";
             try { localStorage.setItem('last_webapp_version_ficha', currentVersion); } catch (e) {}
             if (lastCheck && lastCheck !== currentVersion) {
                 if ('caches' in window) { caches.keys().then(function (n) { n.forEach(function (k) { caches.delete(k); }); }); }
@@ -494,6 +500,36 @@
 
         window.addEventListener('DOMContentLoaded', cargarDatos);
 
+        // ===== Selector de año del TOP 10: se arma solo con los años que tengan cirugías en la base de datos =====
+        const selectAnioTop = document.getElementById('anio-top');
+
+        function aniosConDatos() {
+            const set = new Set();
+            Object.keys(bdData).forEach(doc => {
+                Object.keys(bdData[doc] || {}).forEach(a => {
+                    if (/^\d{4}$/.test(a) && ((bdData[doc][a] || {}).totalCirugias || 0) > 0) set.add(a);
+                });
+            });
+            return Array.from(set).sort((a, b) => b - a);
+        }
+
+        // Llena la lista y devuelve el año por defecto: el año en curso si tiene datos; si no, el más reciente que sí tenga
+        function llenarAniosTop() {
+            const actual = new Date().getFullYear().toString();
+            const anios = aniosConDatos();
+            if (anios.length === 0) anios.push(actual);
+            selectAnioTop.innerHTML = '';
+            anios.forEach(a => { const o = document.createElement('option'); o.value = o.textContent = a; selectAnioTop.appendChild(o); });
+            selectAnioTop.value = anios.includes(actual) ? actual : anios[0];
+            return selectAnioTop.value;
+        }
+
+        function anioTopSeleccionado() {
+            return selectAnioTop.value || new Date().getFullYear().toString();
+        }
+
+        selectAnioTop.addEventListener('change', () => calcularYMostrarTop10(selectAnioTop.value));
+
         async function cargarDatos() {
             try {
                 const response = await fetch(API_URL);
@@ -519,8 +555,7 @@
                 selectAnio.innerHTML = '<option value="">Seleccione el año...</option>';
                 selectAnio.disabled = true;
 
-                const anioActual = new Date().getFullYear().toString();
-                calcularYMostrarTop10(anioActual);
+                calcularYMostrarTop10(llenarAniosTop());
 
                 loadingOverlay.classList.add('hidden');
             } catch (error) {
@@ -548,8 +583,7 @@
                 selectAnio.innerHTML = '<option value="">Seleccione el año...</option>';
                 selectAnio.disabled = true;
 
-                const anioActual = new Date().getFullYear().toString();
-                calcularYMostrarTop10(anioActual);
+                calcularYMostrarTop10(anioTopSeleccionado());
                 return;
             }
 
@@ -594,7 +628,7 @@
 
         function calcularYMostrarTop10(anio) {
             tableBodyRanking.innerHTML = '';
-            document.getElementById('anio-top').textContent = anio;
+            if (selectAnioTop.value !== String(anio)) selectAnioTop.value = anio;
             let rankingDoctores = [];
 
             Object.keys(bdData).forEach(doc => {
